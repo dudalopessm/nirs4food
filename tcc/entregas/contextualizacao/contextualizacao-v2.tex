@@ -1,0 +1,168 @@
+\documentclass[
+	% -- opções da classe memoir --
+	12pt,				% tamanho da fonte
+	openright,			% capítulos começam em pág ímpar (insere página vazia caso preciso)
+	oneside,			% para impressão em verso e anverso. Oposto a oneside
+	a4paper,			% tamanho do papel.
+	% -- opções da classe abntex2 --
+	chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE,% títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	]{abntex2}
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage[export]{adjustbox}	% Necessário para o valign=b das logos no cabeçalho
+\usepackage{microtype} 			% para melhorias de justificação
+
+% ---
+
+%--------------Pacotes de citações
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+
+\usepackage{hyperref}
+
+% ---
+% CONFIGURAÇÕES DE PACOTES
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title},
+		pdfauthor={\@author},
+    	pdfsubject={\imprimirpreambulo},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={abnt}{latex}{abntex}{abntex2}{plano de trabalho},
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% ---
+
+% ---
+% Espaçamentos entre linhas e parágrafos
+% ---
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+\usepackage{fancyhdr}
+\usepackage{lipsum} % Apenas para gerar texto fictício
+
+% Configuração do cabeçalho especial para a primeira página
+\fancypagestyle{primeirapagina}{
+    \fancyhf{} % Limpa todos os campos de cabeçalho e rodapé
+    \renewcommand{\headrulewidth}{0pt} % Remove a linha horizontal do topo
+
+    % Define as logos alinhadas na vertical por sua base ([b]) ou centro ([c])
+    \fancyhead[L]{\includegraphics[height=1.5cm, valign=b]{Images/logo-ufu.png}}
+    \fancyhead[R]{\includegraphics[height=1.2cm, valign=b]{Images/logo-facom.png}}
+
+    % Ajusta a distância do cabeçalho para o texto nesta página
+    \setlength{\headsep}{1,5cm}
+}
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+%-----------------------------------------
+\begin{document}
+
+% Ativa o cabeçalho das logos apenas nesta primeira página
+\thispagestyle{primeirapagina}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing
+
+\textbf{Disciplina:} FACOM31704 - Metodologia Científica em Computação e Informática
+
+\textbf{Professor:} Prof. Dr. Rafael Dias Araújo
+
+\textbf{Estudante:} Eduarda Lopes Santos Moura
+
+\textbf{Orientador(a):} Murillo Guimarães Carneiro
+
+\textbf{Tipo de trabalho: } Projeto de Pesquisa Tradicional
+
+\vspace*{0.5cm}
+
+\renewcommand*{\clearforchapter}{} % Sem o bloco de instruções, o capítulo começa na primeira página
+\chapter{Tema Escolhido}
+\thispagestyle{primeirapagina} % O \chapter troca o estilo da página; isto traz as logos de volta
+
+Dados tabulares, organizados em linhas e colunas, são apontados como o tipo de dado mais comum em aplicações práticas \cite{shwartzziv2022}. Entre os métodos de aprendizado de máquina, as redes neurais profundas têm desempenho consolidado em imagens, áudio e texto, mas não repetiram esse resultado em tabelas. Em imagens e textos, a posição de um pixel ou de uma palavra em relação aos vizinhos carrega informação, e essas redes foram construídas para explorar essa estrutura local. Em uma tabela, em geral não há essa relação entre colunas vizinhas, e a estrutura dos dados precisa ser aprendida do zero \cite{borisov2024}. Já em texto e imagem, as redes profundas deram origem aos modelos fundacionais, treinados com grandes volumes de dados e depois adaptados a diferentes tarefas \cite{bommasani2021}. Segundo \citeonline{vanbreugel2024}, os dados tabulares ficaram à margem desse movimento. Os modelos fundacionais mais conhecidos são os grandes modelos de linguagem, como os usados em assistentes de conversa, que processam o texto em pequenos fragmentos chamados \textit{tokens}. Assim, o valor 1,89 vira ``1'', ``,'' e ``89''. Para esses autores, isso impede o modelo de representar que 1,89 e 1,90 são valores próximos e transforma cada linha de uma tabela com muitas colunas numéricas em uma sequência longa e cara de processar. Por isso, eles defendem modelos fundacionais próprios para dados tabulares.
+
+Um desses modelos é o TabPFN (do inglês \textit{Tabular Prior-data Fitted Network}), uma rede \textit{transformer} pré-treinada uma única vez em milhões de bases de dados sintéticas \cite{hollmann2025}. Diante de uma nova base, o modelo prediz as amostras de teste a partir das rotuladas, sem ajustar seus pesos, por aprendizado em contexto. Para a versão mais recente, o TabPFN-3.5, os autores recomendam até um milhão de amostras e 6 mil variáveis \cite{priorlabs2026}. Esse aumento no número de variáveis é relevante para a espectroscopia no infravermelho próximo (NIR, do inglês \textit{near-infrared}), em que as bandas de absorção se sobrepõem e a informação precisa ser extraída por métodos multivariados \cite{pasquini2018}. Como cada amostra corresponde a uma linha e cada comprimento de onda a uma coluna, o espectro é amplamente tratado como um dado tabular, em geral com poucas amostras e centenas a milhares de variáveis colineares \cite{reiter2026}. Este trabalho se situa na interseção desses dois eixos, com o uso de modelos fundacionais tabulares na análise de alimentos por espectroscopia NIR.
+
+A espectroscopia NIR permite avaliar a qualidade de alimentos de forma rápida e não destrutiva \cite{fodor2024}, o que a torna útil também para a segurança dos alimentos. É o caso do desoxinivalenol (DON), micotoxina de fungos do gênero \textit{Fusarium} cujo teor no trigo comum não processado é limitado por lei a 1.000~$\mu$g/kg na União Europeia \cite{ue2024}. A espectroscopia NIR já foi usada como triagem rápida de DON em farinha de trigo brasileira, classificando as amostras quanto ao limite legal com acerto de 85\% a 87,5\% na validação \cite{tyska2021}. Do ponto de vista acadêmico, além da alta dimensão e das bases pequenas, a calibração em NIR depende da escolha do pré-processamento e precisa lidar com amostras atípicas e com amostras fora da faixa usada na calibração \cite{reiter2026}. \citeonline{reiter2026} avaliaram o TabPFN-2.5 em NIR apenas por aprendizado em contexto, isto é, sem treino específico para cada base. Com pré-processamento otimizado, o modelo obteve o melhor posto médio na regressão, superando a regressão por mínimos quadrados parciais (PLS, do inglês \textit{partial least squares}) com significância estatística e ficando estatisticamente comparável à regressão Ridge. Sua vantagem, porém, diminuiu nas amostras atípicas e fora da faixa de calibração. Como o TabPFN admite ajuste fino, isto é, a continuação do treino dos seus pesos pré-treinados com dados do problema de interesse \cite{hollmann2025}, permanece em aberto se ajustá-lo a bases NIR produz um modelo que generaliza melhor para bases não usadas no ajuste, inclusive nessas amostras.
+
+A regressão PLS segue entre os algoritmos mais adotados na espectroscopia NIR \cite{deryck2026}. Na espectroscopia de solos, \citeonline{barkov2026} recomendam os modelos fundacionais tabulares como estratégia padrão, pois superaram os demais métodos avaliados apenas por aprendizado em contexto. Na espectroscopia Raman, \citeonline{pan2026} mudam a representação do espectro entregue ao TabPFN para preservar a estrutura física das bandas. Em comum, esses trabalhos adaptam o pré-processamento ou a representação dos espectros, mas não ajustam os pesos do modelo aos dados espectrais. Como próximo passo, \citeonline{reiter2026} apontam distribuições a priori ou estratégias de pré-treino específicas para espectros, e \citeonline{barkov2026}, o ajuste fino em dados espectrais reais. Até onde foi possível verificar, nenhum trabalho avaliou o ajuste fino de um modelo fundacional tabular em um conjunto de bases de espectros NIR de alimentos, com avaliação em bases não usadas no ajuste. Assim, o problema investigado neste trabalho é: nessas condições, o ajuste fino do TabPFN-3.5 melhora a predição em relação ao mesmo modelo usado apenas por aprendizado em contexto e aos métodos de referência da quimiometria?
+
+O objetivo geral deste trabalho é avaliar se o ajuste fino do TabPFN-3.5 em um conjunto de bases de espectros NIR de alimentos melhora o desempenho preditivo em bases não usadas no ajuste, em tarefas de regressão e de classificação, em relação ao modelo sem ajuste fino e a métodos de referência da quimiometria. Os objetivos específicos são:
+\begin{itemize}
+    \item analisar como o número e a diversidade das bases usadas no ajuste fino afetam o desempenho nas bases não usadas, já que cada base tem menos de mil amostras e a documentação do TabPFN alerta para o risco de sobreajuste \cite{priorlabsdocs2026};
+    \item avaliar os modelos em amostras atípicas, em que a vantagem do TabPFN sem ajuste fino diminuiu \cite{reiter2026}, e em bases de instrumentos ou safras ausentes do ajuste, avaliação apontada por \citeonline{barkov2026} como a extensão mais imediata do uso desses modelos em espectroscopia de solos;
+    \item analisar como o pré-processamento dos espectros influencia o modelo ajustado, em comparação com o modelo sem ajuste fino e com os métodos de referência.
+\end{itemize}
+
+A contribuição deste trabalho é uma avaliação experimental do ajuste fino de um modelo fundacional tabular em espectros NIR de alimentos com avaliação em bases não usadas no ajuste, incluindo a análise das condições em que esse ajuste melhora ou não o desempenho. Como a avaliação compara os modelos sob o mesmo protocolo, um resultado negativo também responde à questão apontada como próximo passo por \citeonline{barkov2026}.
+
+Os experimentos serão implementados em Python, e o TabPFN-3.5 será usado por meio do pacote \texttt{tabpfn}, que oferece classes próprias para o ajuste fino de regressores e classificadores \cite{priorlabsdocs2026}. A leitura das bases, o pré-processamento dos espectros e os métodos de referência serão feitos com a biblioteca nirs4all, voltada à espectroscopia NIR \cite{nirs4all}. Esses métodos são as regressões PLS e Ridge, na regressão, e a análise discriminante por mínimos quadrados parciais (PLS-DA), na classificação. As bases, cedidas por um grupo de pesquisa parceiro, reúnem espectros de trigo e cevada medidos em diferentes instrumentos. Na classificação, as tarefas incluem o teor de DON acima ou abaixo do limite legal e o nível de adição de fibra em sêmolas. Na regressão, serão usados o erro absoluto médio (MAE), a raiz do erro quadrático médio (RMSE) e o coeficiente de determinação (R$^2$). Na classificação, serão usadas a acurácia, a precisão, a sensibilidade, a especificidade, a área sob a curva ROC (AUC) e o F1-macro. Não fazem parte do escopo deste trabalho o pré-treino do modelo, a construção de distribuições a priori específicas para espectros, a comparação com outros modelos fundacionais tabulares e outras técnicas espectroscópicas, como o infravermelho médio e a espectroscopia Raman.
+
+Este trabalho é um Projeto de Pesquisa Tradicional, de natureza científica, pois busca explicar um fenômeno, e não apenas aplicar o conhecimento \cite{metodologiaWazlawick}. A hipótese é que o ajuste fino melhora a predição nas bases não usadas no ajuste, e ela será testada por experimentos. Quanto à maturidade, adota-se o estilo de apresentação de algo presumivelmente melhor, no qual a nova abordagem é comparada a outras por testes com métricas definidas \cite{metodologiaWazlawick}. O TabPFN-3.5 com ajuste fino será comparado ao modelo sem ajuste fino e aos métodos de referência, executados no mesmo protocolo e avaliados pelas métricas descritas acima.
+
+O Capítulo 3 de \citeonline{metodologiaWazlawick} apresenta as correntes filosóficas que formaram o método científico, como o empirismo, que exige evidências obtidas de forma sistemática e controlada, e a refutação, pela qual toda teoria pode ser invalidada. O Capítulo 4 classifica a pesquisa quanto à natureza (primária, secundária ou terciária), aos objetivos (exploratória, descritiva, explicativa ou de design) e aos procedimentos técnicos, como a pesquisa bibliográfica, a experimental e o estudo de caso. Nessa classificação, este trabalho é uma pesquisa primária e experimental, pois manipula o ajuste fino do modelo e mede seu efeito sobre o desempenho preditivo.
+
+Declara-se o uso do Claude, da Anthropic, ferramenta de inteligência artificial, conforme a Portaria REITO nº 539/2026, para resumir a transcrição de uma reunião de orientação, triar referências, conferir dados nos artigos e repositórios citados, revisar a redação e sugerir versões diferentes das autorais de frases, em partes aproveitadas no texto. A autora conferiu as referências e é responsável pelo conteúdo.
+
+\bibliography{ref}
+
+\end{document}
