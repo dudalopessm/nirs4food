@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_wheat_sample_preparation",
+  "task_name": "Preparo da amostra · trigo DON",
+  "task_type": "classification",
+  "status": "diagnostic_source_classification",
+  "dataset_ids": "wheat_don_intact_milled",
+  "source_ids": "Xintact;Xmilled",
+  "target": "preparation",
+  "n_labeled_samples": 816,
+  "n_classes": 2,
+  "class_counts": "{\"intact\": 408, \"milled\": 408}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "source_id (intact/milled)",
+  "split_advice": "Obrigatório agrupar por sample_id; cada um dos 408 grãos tem ambos os preparos.",
+  "caution": "Diagnóstico de preparo, não classe de qualidade do alimento."
+}

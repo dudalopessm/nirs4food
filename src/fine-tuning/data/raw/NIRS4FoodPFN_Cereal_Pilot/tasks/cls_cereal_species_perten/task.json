@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_cereal_species_perten",
+  "task_name": "Espécie do cereal · perten",
+  "task_type": "classification",
+  "status": "derived_from_dataset_domain",
+  "dataset_ids": "sensaifood_perten_barley;sensaifood_perten_wheat",
+  "source_ids": "X",
+  "target": "grain_species",
+  "n_labeled_samples": 300,
+  "n_classes": 2,
+  "class_counts": "{\"barley\": 150, \"wheat\": 150}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Domínio barley/wheat nas duas bases",
+  "split_advice": "Estratificar por espécie e manter grupos de origem separados; a base Grainit é desbalanceada.",
+  "caution": "Tarefa derivada de dois conjuntos; domínio, país, ano e seleção de amostras podem confundir espécie."
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_cereal_species_grainit",
+  "task_name": "Espécie do cereal · grainit",
+  "task_type": "classification",
+  "status": "derived_from_dataset_domain",
+  "dataset_ids": "sensaifood_grainit_barley;sensaifood_grainit_wheat",
+  "source_ids": "X",
+  "target": "grain_species",
+  "n_labeled_samples": 496,
+  "n_classes": 2,
+  "class_counts": "{\"barley\": 86, \"wheat\": 410}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Domínio barley/wheat nas duas bases",
+  "split_advice": "Estratificar por espécie e manter grupos de origem separados; a base Grainit é desbalanceada.",
+  "caution": "Tarefa derivada de dois conjuntos; domínio, país, ano e seleção de amostras podem confundir espécie."
+}

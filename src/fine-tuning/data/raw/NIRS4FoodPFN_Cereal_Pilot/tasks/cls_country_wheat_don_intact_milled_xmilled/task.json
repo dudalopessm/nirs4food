@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_country_wheat_don_intact_milled_xmilled",
+  "task_name": "Country · Trigo DON intacto e moído · Xmilled",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "wheat_don_intact_milled",
+  "source_ids": "Xmilled",
+  "target": "Country",
+  "n_labeled_samples": 408,
+  "n_classes": 2,
+  "class_counts": "{\"Austria\": 291, \"France\": 117}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Country",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

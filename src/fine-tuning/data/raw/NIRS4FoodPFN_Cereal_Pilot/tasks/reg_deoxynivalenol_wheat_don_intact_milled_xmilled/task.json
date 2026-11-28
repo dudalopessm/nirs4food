@@ -1,0 +1,18 @@
+{
+  "task_id": "reg_deoxynivalenol_wheat_don_intact_milled_xmilled",
+  "task_name": "Deoxynivalenol · Trigo DON intacto e moído · Xmilled",
+  "task_type": "regression",
+  "status": "measured_target",
+  "dataset_ids": "wheat_don_intact_milled",
+  "source_ids": "Xmilled",
+  "target": "Deoxynivalenol",
+  "n_samples_total": 408,
+  "n_target_values": 378,
+  "n_missing_or_censored": 30,
+  "n_censored": 30,
+  "target_unit": null,
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Canonical variables table; original reported strings retained for DON",
+  "split_advice": "For DON paired preparations, group by sample_id; for other bases, stratify only for derived classification tasks.",
+  "caution": "Target unit not recorded; preserve reported scale. Verify zeros/censoring and reference protocol."
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_variety_sensaifood_perten_wheat_x",
+  "task_name": "Variety · Trigo Perten · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_perten_wheat",
+  "source_ids": "X",
+  "target": "Variety",
+  "n_labeled_samples": 150,
+  "n_classes": 3,
+  "class_counts": "{\"Canadian Hard R\": 29, \"Durum\": 22, \"Wheat\": 99}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Variety",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

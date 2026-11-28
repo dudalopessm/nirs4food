@@ -1,0 +1,212 @@
+{
+  "dataset_id": "wheat_don_intact_milled",
+  "display_name": "Trigo DON intacto e moído",
+  "descriptor": {
+    "schema_version": "2.0",
+    "id": "wheat_don_intact_milled",
+    "name": "wheat don intact milled",
+    "description": "Imported from newspectra_1. Processing state: raw. See local provenance and reports.",
+    "domain": "wheat",
+    "keywords": [],
+    "citation": null,
+    "sources": [
+      {
+        "source_id": "Xintact",
+        "name": "Xintact",
+        "vendor": null,
+        "instrument_name": "NIR (instrument details not in workbook)",
+        "modality": "NIR",
+        "axis_unit": "nm",
+        "axis_min": 400.0,
+        "axis_max": 2499.5,
+        "axis_resolution": null,
+        "signal_type": "auto",
+        "n_observations": 408,
+        "n_variables": 4200
+      },
+      {
+        "source_id": "Xmilled",
+        "name": "Xmilled",
+        "vendor": null,
+        "instrument_name": "NIR (instrument details not in workbook)",
+        "modality": "NIR",
+        "axis_unit": "nm",
+        "axis_min": 400.0,
+        "axis_max": 2499.5,
+        "axis_resolution": null,
+        "signal_type": "auto",
+        "n_observations": 408,
+        "n_variables": 4200
+      }
+    ],
+    "variables": [
+      {
+        "name": "original_id",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "year",
+        "role": "metadata",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Country",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Deoxynivalenol reported",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Deoxynivalenol",
+        "role": "target",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Deoxynivalenol censored",
+        "role": "metadata",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Total DON reported",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Total DON",
+        "role": "target",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Total DON censored",
+        "role": "metadata",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      }
+    ],
+    "ids": {
+      "observation_id": "observation_id",
+      "sample_id": "sample_id",
+      "sample_id_available": true
+    },
+    "alignment_level": "observation",
+    "splits": [],
+    "tier": "private",
+    "versions": {
+      "content": "1.0.0",
+      "schema_protocol": "2.0"
+    },
+    "provenance": {
+      "contributor": "Original contributor not established from files alone",
+      "collection_date": null,
+      "reference_method": null,
+      "lab_protocol": null,
+      "raw_sha256": [
+        "a3257b1a8b4cf6cdc1e6167cc04df6d325ca13f89d530d230acda8548ea1c302",
+        "12107cbc3577ebf9786bb62ea0d5a4ead903637d09a09078cbd03cec5763f993"
+      ],
+      "ingest_reader": "organize_newspectra",
+      "ingest_reader_version": "1.0.0",
+      "conversion_status": "ok",
+      "warnings": [
+        "Two physical sample preparations are preserved as separate spectral sources, aligned by Sample_ID.",
+        "Original toxin result strings, including left-censored values (<...), are preserved in '* reported' columns. Numeric target columns set censored results to null and corresponding '* censored' flags are true; no bound is imputed."
+      ],
+      "known_exclusions": null
+    },
+    "governance": {
+      "license": "LicenseRef-not-cleared",
+      "owner_steward": null,
+      "redistribution_rights": null,
+      "consent_ethics_status": null,
+      "anonymization_status": null,
+      "permitted_use": null,
+      "access_policy": "Local use; verify source dataset license before redistribution"
+    },
+    "origin_sources": [],
+    "publications": [],
+    "datacite": null,
+    "dataverse": {
+      "instance": "https://entrepot.recherche.data.gouv.fr",
+      "doi": null,
+      "dataset_version": null
+    },
+    "retrieval": {
+      "schema_version": "1.0",
+      "status": "documented_only",
+      "public_retrievable": null,
+      "public_redistributable": null,
+      "canonical_hosted": false,
+      "routes": [],
+      "blockers": [],
+      "notes": null
+    },
+    "reproducibility": {},
+    "generation": null
+  },
+  "provenance": {
+    "processing_state": "raw",
+    "original_paths": [
+      "newspectra_1/20931697/nirs_intact.xlsx",
+      "newspectra_1/20931697/nirs_milled.xlsx"
+    ],
+    "notes": [
+      "Two physical sample preparations are preserved as separate spectral sources, aligned by Sample_ID.",
+      "Original toxin result strings, including left-censored values (<...), are preserved in '* reported' columns. Numeric target columns set censored results to null and corresponding '* censored' flags are true; no bound is imputed."
+    ],
+    "sample_id_available": true,
+    "n_observations": 408,
+    "n_samples": 408
+  },
+  "raw_provenance_files": [
+    "newspectra_1/20931697/nirs_intact.xlsx",
+    "newspectra_1/20931697/nirs_milled.xlsx"
+  ],
+  "window_crop_nm": [
+    950.0,
+    1650.0
+  ],
+  "crop_rule": "inclusive channel subset, no interpolation or resampling",
+  "sources": [
+    {
+      "source_id": "Xintact",
+      "n_samples": 408,
+      "axis_unit": "nm",
+      "axis_min_full": 400.0,
+      "axis_max_full": 2499.5,
+      "instrument": "NIR (instrument details not in workbook)",
+      "signal_type": "auto",
+      "processing_state": "raw"
+    },
+    {
+      "source_id": "Xmilled",
+      "n_samples": 408,
+      "axis_unit": "nm",
+      "axis_min_full": 400.0,
+      "axis_max_full": 2499.5,
+      "instrument": "NIR (instrument details not in workbook)",
+      "signal_type": "auto",
+      "processing_state": "raw"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_year_sensaifood_grainit_barley_x",
+  "task_name": "Year · Cevada Grainit · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_grainit_barley",
+  "source_ids": "X",
+  "target": "Year",
+  "n_labeled_samples": 86,
+  "n_classes": 2,
+  "class_counts": "{\"2017\": 41, \"2021\": 45}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Year",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "reg_moisture_sensaifood_grainit_barley_x",
+  "task_name": "Moisture · Cevada Grainit · X",
+  "task_type": "regression",
+  "status": "measured_target",
+  "dataset_ids": "sensaifood_grainit_barley",
+  "source_ids": "X",
+  "target": "Moisture",
+  "n_samples_total": 86,
+  "n_target_values": 86,
+  "n_missing_or_censored": 0,
+  "n_censored": 0,
+  "target_unit": null,
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Canonical variables table; original reported strings retained for DON",
+  "split_advice": "For DON paired preparations, group by sample_id; for other bases, stratify only for derived classification tasks.",
+  "caution": "Target unit not recorded; preserve reported scale. Verify zeros/censoring and reference protocol."
+}

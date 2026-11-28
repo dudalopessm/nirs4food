@@ -1,0 +1,151 @@
+﻿sample_id,original_id,Spectrometer,Cereal,Variety,Country,Year,Moisture,Protein,grain_species_label_derived
+sensaifood_perten_wheat:WheatWholePerten0001,WheatWholePerten0001,Perten_DA7200,wheat,Durum,Spain,2007,11.30000019,9.199999809,wheat
+sensaifood_perten_wheat:WheatWholePerten0002,WheatWholePerten0002,Perten_DA7200,wheat,Durum,Spain,2007,9.300000191,12.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0003,WheatWholePerten0003,Perten_DA7200,wheat,Durum,Spain,2007,9.199999809,12,wheat
+sensaifood_perten_wheat:WheatWholePerten0004,WheatWholePerten0004,Perten_DA7200,wheat,Durum,Spain,2007,11.10000038,11.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0005,WheatWholePerten0005,Perten_DA7200,wheat,Durum,Spain,2007,10,16.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0006,WheatWholePerten0006,Perten_DA7200,wheat,Durum,Spain,2007,8.699999809,13.69999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0007,WheatWholePerten0007,Perten_DA7200,wheat,Durum,Spain,2007,11.5,14.39999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0008,WheatWholePerten0008,Perten_DA7200,wheat,Durum,Spain,2007,10.89999962,12.89999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0009,WheatWholePerten0009,Perten_DA7200,wheat,Durum,Spain,2007,10.19999981,12.69999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0010,WheatWholePerten0010,Perten_DA7200,wheat,Durum,Spain,2007,11.19999981,13.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0011,WheatWholePerten0011,Perten_DA7200,wheat,Durum,Spain,2007,9.5,13.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0012,WheatWholePerten0012,Perten_DA7200,wheat,Durum,Spain,2007,9.699999809,13.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0013,WheatWholePerten0013,Perten_DA7200,wheat,Durum,Spain,2007,8.300000191,12.89999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0014,WheatWholePerten0014,Perten_DA7200,wheat,Durum,Spain,2007,10.10000038,15.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0015,WheatWholePerten0015,Perten_DA7200,wheat,Durum,Spain,2007,8.399999619,12.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0016,WheatWholePerten0016,Perten_DA7200,wheat,Durum,Spain,2007,9,14.80000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0017,WheatWholePerten0017,Perten_DA7200,wheat,Durum,Spain,2007,8.899999619,12.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0018,WheatWholePerten0018,Perten_DA7200,wheat,Durum,Spain,2007,7.900000095,13.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0019,WheatWholePerten0019,Perten_DA7200,wheat,Wheat,Spain,2007,11,11.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0020,WheatWholePerten0020,Perten_DA7200,wheat,Wheat,Spain,2007,9.600000382,12.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0021,WheatWholePerten0021,Perten_DA7200,wheat,Wheat,Spain,2007,11.80000019,11.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0022,WheatWholePerten0022,Perten_DA7200,wheat,Wheat,Spain,2007,10.80000019,13.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0023,WheatWholePerten0023,Perten_DA7200,wheat,Wheat,Spain,2007,10.69999981,15.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0024,WheatWholePerten0024,Perten_DA7200,wheat,Wheat,Spain,2007,9.800000191,14.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0025,WheatWholePerten0025,Perten_DA7200,wheat,Wheat,Spain,2007,9.399999619,11,wheat
+sensaifood_perten_wheat:WheatWholePerten0026,WheatWholePerten0026,Perten_DA7200,wheat,Wheat,Spain,2007,9.899999619,10.69999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0027,WheatWholePerten0027,Perten_DA7200,wheat,Wheat,Spain,2007,9.100000382,12.80000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0028,WheatWholePerten0028,Perten_DA7200,wheat,Wheat,Spain,2007,7.599999905,10.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0029,WheatWholePerten0029,Perten_DA7200,wheat,Wheat,Spain,2007,11.39999962,8.800000191,wheat
+sensaifood_perten_wheat:WheatWholePerten0030,WheatWholePerten0030,Perten_DA7200,wheat,Wheat,Spain,2007,8.800000191,9.899999619,wheat
+sensaifood_perten_wheat:WheatWholePerten0031,WheatWholePerten0031,Perten_DA7200,wheat,Wheat,Spain,2007,12.80000019,11.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0032,WheatWholePerten0032,Perten_DA7200,wheat,Wheat,Sweden,2006,16.10000038,11.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0033,WheatWholePerten0033,Perten_DA7200,wheat,Wheat,Sweden,2006,17.20000076,10.69999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0034,WheatWholePerten0034,Perten_DA7200,wheat,Wheat,Sweden,2006,15.80000019,10.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0035,WheatWholePerten0035,Perten_DA7200,wheat,Wheat,Sweden,2006,15.89999962,10.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0036,WheatWholePerten0036,Perten_DA7200,wheat,Wheat,Sweden,2006,18.39999962,8.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0037,WheatWholePerten0037,Perten_DA7200,wheat,Wheat,Sweden,2006,15,10.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0038,WheatWholePerten0038,Perten_DA7200,wheat,Wheat,Sweden,2006,15.10000038,11.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0039,WheatWholePerten0039,Perten_DA7200,wheat,Wheat,Australia,2008,10.51000023,16.94043922,wheat
+sensaifood_perten_wheat:WheatWholePerten0040,WheatWholePerten0040,Perten_DA7200,wheat,Wheat,Australia,2008,10.31999969,11.00580025,wheat
+sensaifood_perten_wheat:WheatWholePerten0041,WheatWholePerten0041,Perten_DA7200,wheat,Wheat,Australia,2008,11.63000011,12.91162014,wheat
+sensaifood_perten_wheat:WheatWholePerten0042,WheatWholePerten0042,Perten_DA7200,wheat,Wheat,Australia,2008,12.15999985,18.45401001,wheat
+sensaifood_perten_wheat:WheatWholePerten0043,WheatWholePerten0043,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12,14.90999985,wheat
+sensaifood_perten_wheat:WheatWholePerten0044,WheatWholePerten0044,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.5,16.86000061,wheat
+sensaifood_perten_wheat:WheatWholePerten0045,WheatWholePerten0045,Perten_DA7300,wheat,Wheat,Sweden,2008,14.57999992,12.39999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0046,WheatWholePerten0046,Perten_DA7300,wheat,Wheat,Sweden,2008,14.71000004,9.899998665,wheat
+sensaifood_perten_wheat:WheatWholePerten0047,WheatWholePerten0047,Perten_DA7300,wheat,Wheat,Sweden,2008,17.82999992,11.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0048,WheatWholePerten0048,Perten_DA7300,wheat,Wheat,Sweden,2008,14.25,11.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0049,WheatWholePerten0049,Perten_DA7300,wheat,Wheat,Sweden,2008,14.86999989,11.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0050,WheatWholePerten0050,Perten_DA7300,wheat,Wheat,Sweden,2008,13.82999992,12.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0051,WheatWholePerten0051,Perten_DA7200,wheat,Wheat,US,2011,8,10.23999977,wheat
+sensaifood_perten_wheat:WheatWholePerten0052,WheatWholePerten0052,Perten_DA7200,wheat,Wheat,US,2011,8.100000382,9.039999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0053,WheatWholePerten0053,Perten_DA7200,wheat,Wheat,US,2011,8.5,10.23999977,wheat
+sensaifood_perten_wheat:WheatWholePerten0054,WheatWholePerten0054,Perten_DA7200,wheat,Wheat,UK,2011,16.25,14.73999977,wheat
+sensaifood_perten_wheat:WheatWholePerten0055,WheatWholePerten0055,Perten_DA7200,wheat,Wheat,UK,2011,17.69000053,13.14000034,wheat
+sensaifood_perten_wheat:WheatWholePerten0056,WheatWholePerten0056,Perten_DA7200,wheat,Wheat,UK,2011,16.73999977,12.13000011,wheat
+sensaifood_perten_wheat:WheatWholePerten0057,WheatWholePerten0057,Perten_DA7200,wheat,Wheat,UK,2011,12.31000042,13,wheat
+sensaifood_perten_wheat:WheatWholePerten0058,WheatWholePerten0058,Perten_DA7200,wheat,Wheat,UK,2011,13.01000023,12.72999954,wheat
+sensaifood_perten_wheat:WheatWholePerten0059,WheatWholePerten0059,Perten_DA7200,wheat,Wheat,UK,2011,13.63000011,11.98999977,wheat
+sensaifood_perten_wheat:WheatWholePerten0060,WheatWholePerten0060,Perten_DA7200,wheat,Wheat,UK,2011,13.93999958,13.85999966,wheat
+sensaifood_perten_wheat:WheatWholePerten0061,WheatWholePerten0061,Perten_DA7200,wheat,Wheat,UK,2011,14.03999996,9.550000191,wheat
+sensaifood_perten_wheat:WheatWholePerten0062,WheatWholePerten0062,Perten_DA7200,wheat,Wheat,UK,2011,14.47000027,13.32999992,wheat
+sensaifood_perten_wheat:WheatWholePerten0063,WheatWholePerten0063,Perten_DA7200,wheat,Wheat,UK,2011,14.35999966,8.979999542,wheat
+sensaifood_perten_wheat:WheatWholePerten0064,WheatWholePerten0064,Perten_DA7200,wheat,Wheat,UK,2011,13.22000027,11.97999954,wheat
+sensaifood_perten_wheat:WheatWholePerten0065,WheatWholePerten0065,Perten_DA7200,wheat,Wheat,UK,2011,15.56999969,9.659999847,wheat
+sensaifood_perten_wheat:WheatWholePerten0066,WheatWholePerten0066,Perten_DA7200,wheat,Wheat,UK,2011,15.27000046,8.68999958,wheat
+sensaifood_perten_wheat:WheatWholePerten0067,WheatWholePerten0067,Perten_DA7200,wheat,Wheat,UK,2011,13.40999985,11.64999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0068,WheatWholePerten0068,Perten_DA7200,wheat,Wheat,UK,2011,12.68000031,10.55000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0069,WheatWholePerten0069,Perten_DA7200,wheat,Wheat,UK,2011,16.52000046,13.78999996,wheat
+sensaifood_perten_wheat:WheatWholePerten0070,WheatWholePerten0070,Perten_DA7200,wheat,Wheat,UK,2011,15.68999958,9.239999771,wheat
+sensaifood_perten_wheat:WheatWholePerten0071,WheatWholePerten0071,Perten_DA7200,wheat,Wheat,UK,2011,18.77000046,10.56000042,wheat
+sensaifood_perten_wheat:WheatWholePerten0072,WheatWholePerten0072,Perten_DA7200,wheat,Wheat,UK,2011,19.28000069,12.75,wheat
+sensaifood_perten_wheat:WheatWholePerten0073,WheatWholePerten0073,Perten_DA7200,wheat,Wheat,UK,2011,17,12.18000031,wheat
+sensaifood_perten_wheat:WheatWholePerten0074,WheatWholePerten0074,Perten_DA7200,wheat,Wheat,UK,2011,16.88999939,12.40999985,wheat
+sensaifood_perten_wheat:WheatWholePerten0075,WheatWholePerten0075,Perten_DA7200,wheat,Wheat,UK,2011,15.43000031,14.68999958,wheat
+sensaifood_perten_wheat:WheatWholePerten0076,WheatWholePerten0076,Perten_DA7200,wheat,Durum,Spain,2007,10.30000019,13.39999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0077,WheatWholePerten0077,Perten_DA7200,wheat,Durum,Spain,2007,12.10000038,13.89999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0078,WheatWholePerten0078,Perten_DA7200,wheat,Durum,Spain,2007,10.30000019,9.800000191,wheat
+sensaifood_perten_wheat:WheatWholePerten0079,WheatWholePerten0079,Perten_DA7200,wheat,Durum,Spain,2007,10.60000038,12.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0080,WheatWholePerten0080,Perten_DA7200,wheat,Wheat,Spain,2007,12.69999981,9.300000191,wheat
+sensaifood_perten_wheat:WheatWholePerten0081,WheatWholePerten0081,Perten_DA7200,wheat,Wheat,Spain,2007,13.19999981,13.80000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0082,WheatWholePerten0082,Perten_DA7200,wheat,Wheat,Spain,2007,11.30000019,10.69999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0083,WheatWholePerten0083,Perten_DA7200,wheat,Wheat,Spain,2007,11.60000038,10,wheat
+sensaifood_perten_wheat:WheatWholePerten0084,WheatWholePerten0084,Perten_DA7200,wheat,Wheat,Spain,2007,10.89999962,14.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0085,WheatWholePerten0085,Perten_DA7200,wheat,Wheat,Spain,2007,11.10000038,9.399999619,wheat
+sensaifood_perten_wheat:WheatWholePerten0086,WheatWholePerten0086,Perten_DA7200,wheat,Wheat,Spain,2007,11.60000038,13.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0087,WheatWholePerten0087,Perten_DA7200,wheat,Wheat,Spain,2007,11.10000038,12,wheat
+sensaifood_perten_wheat:WheatWholePerten0088,WheatWholePerten0088,Perten_DA7200,wheat,Wheat,Spain,2007,11.80000019,11,wheat
+sensaifood_perten_wheat:WheatWholePerten0089,WheatWholePerten0089,Perten_DA7200,wheat,Wheat,Spain,2007,11.19999981,10.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0090,WheatWholePerten0090,Perten_DA7200,wheat,Wheat,Spain,2007,12.60000038,9.600000382,wheat
+sensaifood_perten_wheat:WheatWholePerten0091,WheatWholePerten0091,Perten_DA7200,wheat,Wheat,Spain,2007,10.69999981,12.89999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0092,WheatWholePerten0092,Perten_DA7200,wheat,Wheat,Spain,2007,8.899999619,16.10000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0093,WheatWholePerten0093,Perten_DA7200,wheat,Wheat,Spain,2007,12.19999981,9.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0094,WheatWholePerten0094,Perten_DA7200,wheat,Wheat,Spain,2007,10,9.699999809,wheat
+sensaifood_perten_wheat:WheatWholePerten0095,WheatWholePerten0095,Perten_DA7200,wheat,Wheat,Spain,2007,8.899999619,12.60000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0096,WheatWholePerten0096,Perten_DA7200,wheat,Wheat,Spain,2007,10.39999962,9.199999809,wheat
+sensaifood_perten_wheat:WheatWholePerten0097,WheatWholePerten0097,Perten_DA7200,wheat,Wheat,Spain,2007,11.19999981,11.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0098,WheatWholePerten0098,Perten_DA7200,wheat,Wheat,Spain,2007,10,8.699999809,wheat
+sensaifood_perten_wheat:WheatWholePerten0099,WheatWholePerten0099,Perten_DA7200,wheat,Wheat,Spain,2007,10.39999962,13.30000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0100,WheatWholePerten0100,Perten_DA7200,wheat,Wheat,Spain,2007,9.300000191,10.19999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0101,WheatWholePerten0101,Perten_DA7200,wheat,Wheat,Spain,2007,9.100000382,8.600000382,wheat
+sensaifood_perten_wheat:WheatWholePerten0102,WheatWholePerten0102,Perten_DA7200,wheat,Wheat,Sweden,2006,13.10000038,9.100000382,wheat
+sensaifood_perten_wheat:WheatWholePerten0103,WheatWholePerten0103,Perten_DA7200,wheat,Wheat,Australia,2008,12.07999992,20.29117012,wheat
+sensaifood_perten_wheat:WheatWholePerten0104,WheatWholePerten0104,Perten_DA7200,wheat,Wheat,Australia,2008,12.56999969,17.87715912,wheat
+sensaifood_perten_wheat:WheatWholePerten0105,WheatWholePerten0105,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,10.5,17.5,wheat
+sensaifood_perten_wheat:WheatWholePerten0106,WheatWholePerten0106,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.39999962,15.57999992,wheat
+sensaifood_perten_wheat:WheatWholePerten0107,WheatWholePerten0107,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.19999981,15.68999958,wheat
+sensaifood_perten_wheat:WheatWholePerten0108,WheatWholePerten0108,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.69999981,15.26000023,wheat
+sensaifood_perten_wheat:WheatWholePerten0109,WheatWholePerten0109,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,11.39999962,14.42000008,wheat
+sensaifood_perten_wheat:WheatWholePerten0110,WheatWholePerten0110,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13,16.42000008,wheat
+sensaifood_perten_wheat:WheatWholePerten0111,WheatWholePerten0111,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.19999981,16.30999947,wheat
+sensaifood_perten_wheat:WheatWholePerten0112,WheatWholePerten0112,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.10000038,16.52000046,wheat
+sensaifood_perten_wheat:WheatWholePerten0113,WheatWholePerten0113,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.39999962,14.96000004,wheat
+sensaifood_perten_wheat:WheatWholePerten0114,WheatWholePerten0114,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,10.89999962,17.11000061,wheat
+sensaifood_perten_wheat:WheatWholePerten0115,WheatWholePerten0115,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13,16.82999992,wheat
+sensaifood_perten_wheat:WheatWholePerten0116,WheatWholePerten0116,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.89999962,15.35000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0117,WheatWholePerten0117,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.39999962,15.78999996,wheat
+sensaifood_perten_wheat:WheatWholePerten0118,WheatWholePerten0118,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,10.39999962,16.72999954,wheat
+sensaifood_perten_wheat:WheatWholePerten0119,WheatWholePerten0119,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.80000019,16.20000076,wheat
+sensaifood_perten_wheat:WheatWholePerten0120,WheatWholePerten0120,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13,17.22999954,wheat
+sensaifood_perten_wheat:WheatWholePerten0121,WheatWholePerten0121,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.5,13.68000031,wheat
+sensaifood_perten_wheat:WheatWholePerten0122,WheatWholePerten0122,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,10.89999962,18.04999924,wheat
+sensaifood_perten_wheat:WheatWholePerten0123,WheatWholePerten0123,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.60000038,15.47999954,wheat
+sensaifood_perten_wheat:WheatWholePerten0124,WheatWholePerten0124,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.30000019,17.37999916,wheat
+sensaifood_perten_wheat:WheatWholePerten0125,WheatWholePerten0125,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.10000038,16.62000084,wheat
+sensaifood_perten_wheat:WheatWholePerten0126,WheatWholePerten0126,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,14.10000038,15.90999985,wheat
+sensaifood_perten_wheat:WheatWholePerten0127,WheatWholePerten0127,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.69999981,14.31000042,wheat
+sensaifood_perten_wheat:WheatWholePerten0128,WheatWholePerten0128,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,12.30000019,14.84000015,wheat
+sensaifood_perten_wheat:WheatWholePerten0129,WheatWholePerten0129,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.60000038,14.21000004,wheat
+sensaifood_perten_wheat:WheatWholePerten0130,WheatWholePerten0130,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.19999981,17.64999962,wheat
+sensaifood_perten_wheat:WheatWholePerten0131,WheatWholePerten0131,Perten_DA7200,wheat,Canadian Hard R,Canada,2002,13.5,16.94000053,wheat
+sensaifood_perten_wheat:WheatWholePerten0132,WheatWholePerten0132,Perten_DA7300,wheat,Wheat,Sweden,2008,13.48999977,11.55000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0133,WheatWholePerten0133,Perten_DA7300,wheat,Wheat,Sweden,2008,14.71000004,9.899998665,wheat
+sensaifood_perten_wheat:WheatWholePerten0134,WheatWholePerten0134,Perten_DA7200,wheat,Wheat,US,2011,7.900000095,10.82999992,wheat
+sensaifood_perten_wheat:WheatWholePerten0135,WheatWholePerten0135,Perten_DA7200,wheat,Wheat,US,2011,11.10000038,10.52999973,wheat
+sensaifood_perten_wheat:WheatWholePerten0136,WheatWholePerten0136,Perten_DA7200,wheat,Wheat,UK,2011,17.12999916,14,wheat
+sensaifood_perten_wheat:WheatWholePerten0137,WheatWholePerten0137,Perten_DA7200,wheat,Wheat,UK,2011,12.55000019,15.06999969,wheat
+sensaifood_perten_wheat:WheatWholePerten0138,WheatWholePerten0138,Perten_DA7200,wheat,Wheat,UK,2011,13.90999985,10.35000038,wheat
+sensaifood_perten_wheat:WheatWholePerten0139,WheatWholePerten0139,Perten_DA7200,wheat,Wheat,UK,2011,13.85000038,11.64000034,wheat
+sensaifood_perten_wheat:WheatWholePerten0140,WheatWholePerten0140,Perten_DA7200,wheat,Wheat,UK,2011,13.18000031,12.77999973,wheat
+sensaifood_perten_wheat:WheatWholePerten0141,WheatWholePerten0141,Perten_DA7200,wheat,Wheat,UK,2011,13.53999996,13.05000019,wheat
+sensaifood_perten_wheat:WheatWholePerten0142,WheatWholePerten0142,Perten_DA7200,wheat,Wheat,UK,2011,13.28999996,11.81999969,wheat
+sensaifood_perten_wheat:WheatWholePerten0143,WheatWholePerten0143,Perten_DA7200,wheat,Wheat,UK,2011,12.23999977,13.57999992,wheat
+sensaifood_perten_wheat:WheatWholePerten0144,WheatWholePerten0144,Perten_DA7200,wheat,Wheat,UK,2011,15.40999985,11.13000011,wheat
+sensaifood_perten_wheat:WheatWholePerten0145,WheatWholePerten0145,Perten_DA7200,wheat,Wheat,UK,2011,13.28999996,12.44999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0146,WheatWholePerten0146,Perten_DA7200,wheat,Wheat,UK,2011,14.25,11.44999981,wheat
+sensaifood_perten_wheat:WheatWholePerten0147,WheatWholePerten0147,Perten_DA7200,wheat,Wheat,UK,2011,14.22000027,12.18000031,wheat
+sensaifood_perten_wheat:WheatWholePerten0148,WheatWholePerten0148,Perten_DA7200,wheat,Wheat,UK,2011,14.40999985,8.420000076,wheat
+sensaifood_perten_wheat:WheatWholePerten0149,WheatWholePerten0149,Perten_DA7200,wheat,Wheat,UK,2011,14.63000011,14.72000027,wheat
+sensaifood_perten_wheat:WheatWholePerten0150,WheatWholePerten0150,Perten_DA7250,wheat,Wheat,Norway,2014,13.5,14.60000038,wheat

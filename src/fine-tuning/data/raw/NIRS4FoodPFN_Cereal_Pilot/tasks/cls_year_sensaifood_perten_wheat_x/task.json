@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_year_sensaifood_perten_wheat_x",
+  "task_name": "Year · Trigo Perten · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_perten_wheat",
+  "source_ids": "X",
+  "target": "Year",
+  "n_labeled_samples": 150,
+  "n_classes": 6,
+  "class_counts": "{\"2002\": 29, \"2006\": 8, \"2007\": 57, \"2008\": 14, \"2011\": 41, \"2014\": 1}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Year",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

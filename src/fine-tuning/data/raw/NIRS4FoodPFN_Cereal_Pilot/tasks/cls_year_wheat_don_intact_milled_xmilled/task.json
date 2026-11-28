@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_year_wheat_don_intact_milled_xmilled",
+  "task_name": "year · Trigo DON intacto e moído · Xmilled",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "wheat_don_intact_milled",
+  "source_ids": "Xmilled",
+  "target": "year",
+  "n_labeled_samples": 408,
+  "n_classes": 6,
+  "class_counts": "{\"2019\": 10, \"2020\": 10, \"2021\": 127, \"2022\": 177, \"2023\": 38, \"2024\": 46}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "year",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

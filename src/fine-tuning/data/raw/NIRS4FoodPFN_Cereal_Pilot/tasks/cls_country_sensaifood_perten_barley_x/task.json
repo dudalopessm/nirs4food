@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_country_sensaifood_perten_barley_x",
+  "task_name": "Country · Cevada Perten · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_perten_barley",
+  "source_ids": "X",
+  "target": "Country",
+  "n_labeled_samples": 150,
+  "n_classes": 5,
+  "class_counts": "{\"Croatia\": 23, \"Denmark\": 18, \"Slovenia\": 16, \"Sweden\": 53, \"US\": 40}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Country",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

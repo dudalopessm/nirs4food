@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_year_sensaifood_grainit_wheat_x",
+  "task_name": "Year · Trigo Grainit · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_grainit_wheat",
+  "source_ids": "X",
+  "target": "Year",
+  "n_labeled_samples": 410,
+  "n_classes": 4,
+  "class_counts": "{\"2016\": 271, \"2017\": 19, \"2020\": 50, \"2021\": 70}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Year",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

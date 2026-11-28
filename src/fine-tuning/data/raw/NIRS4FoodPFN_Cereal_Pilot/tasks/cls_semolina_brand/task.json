@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_semolina_brand",
+  "task_name": "Marca/aba da sêmola",
+  "task_type": "classification",
+  "status": "derived_from_source_sheet",
+  "dataset_ids": "dados_nir_farinha_renata;dados_nir_farinha_sm;dados_nir_farinha_venturelli",
+  "source_ids": "X",
+  "target": "input_sheet",
+  "n_labeled_samples": 1260,
+  "n_classes": 3,
+  "class_counts": "{\"Renata\": 420, \"SM\": 420, \"Venturelli\": 420}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Nome da aba no workbook Dados_NIR_farinha.xlsx",
+  "split_advice": "Estratificar por marca; confirmar lotes e evitar replicatas entre partições.",
+  "caution": "Classifica as três marcas/abas Renata, SM e Venturelli; não há target de composição nem confirmação do equipamento."
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_year_sensaifood_perten_barley_x",
+  "task_name": "Year · Cevada Perten · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_perten_barley",
+  "source_ids": "X",
+  "target": "Year",
+  "n_labeled_samples": 150,
+  "n_classes": 6,
+  "class_counts": "{\"0\": 48, \"2004\": 16, \"2006\": 34, \"2009\": 23, \"2011\": 19, \"2016\": 10}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Year",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento. O valor 0 foi preservado como classe literal; confirmar se significa ano ausente/desconhecido."
+}

@@ -1,0 +1,148 @@
+{
+  "dataset_id": "dados_nir_farinha_renata",
+  "display_name": "Sêmola Renata",
+  "descriptor": {
+    "schema_version": "2.0",
+    "id": "dados_nir_farinha_renata",
+    "name": "dados nir farinha renata",
+    "description": "Local import from myspectra. Processing state: unknown. See provenance.json and quality reports.",
+    "domain": "flour",
+    "keywords": [],
+    "citation": null,
+    "sources": [
+      {
+        "source_id": "X",
+        "name": "dados_nir_farinha_renata",
+        "vendor": null,
+        "instrument_name": null,
+        "modality": "NIR",
+        "axis_unit": "nm",
+        "axis_min": 901.524552,
+        "axis_max": 1700.831086,
+        "axis_resolution": null,
+        "signal_type": "auto",
+        "n_observations": 420,
+        "n_variables": 228
+      }
+    ],
+    "variables": [
+      {
+        "name": "original_id",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "input_row",
+        "role": "metadata",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "input_sheet",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      }
+    ],
+    "ids": {
+      "observation_id": "observation_id",
+      "sample_id": "sample_id",
+      "sample_id_available": false
+    },
+    "alignment_level": "observation",
+    "splits": [],
+    "tier": "private",
+    "versions": {
+      "content": "1.0.0",
+      "schema_protocol": "2.0"
+    },
+    "provenance": {
+      "contributor": "Local myspectra collection; original authors not yet confirmed",
+      "collection_date": null,
+      "reference_method": null,
+      "lab_protocol": null,
+      "raw_sha256": [
+        "9f4d68bb93387fb2db5d34a4274380ebd9e75bf2292f7509f18c91e3a6cdf7f2"
+      ],
+      "ingest_reader": "organize_myspectra",
+      "ingest_reader_version": "1.0.0",
+      "conversion_status": "ok",
+      "warnings": [
+        "Physical sample identity unavailable: sample_id is a technical row identity. Original labels are preserved; group repetitions before train/test evaluation.",
+        "Spectral processing state: unknown; do not assume raw measurements."
+      ],
+      "known_exclusions": null
+    },
+    "governance": {
+      "license": "LicenseRef-not-cleared",
+      "owner_steward": null,
+      "redistribution_rights": null,
+      "consent_ethics_status": null,
+      "anonymization_status": null,
+      "permitted_use": null,
+      "access_policy": "Local use; no publication authorized"
+    },
+    "origin_sources": [],
+    "publications": [],
+    "datacite": null,
+    "dataverse": {
+      "instance": "https://entrepot.recherche.data.gouv.fr",
+      "doi": null,
+      "dataset_version": null
+    },
+    "retrieval": {
+      "schema_version": "1.0",
+      "status": "documented_only",
+      "public_retrievable": null,
+      "public_redistributable": null,
+      "canonical_hosted": false,
+      "routes": [],
+      "blockers": [],
+      "notes": null
+    },
+    "reproducibility": {},
+    "generation": null
+  },
+  "provenance": {
+    "processing_state": "unknown",
+    "physical_sample_identity": "unconfirmed",
+    "inputs": [
+      {
+        "path": "myspectra/drive-download-20261008T094026Z-1-001/raw_collections/Dados_NIR_farinha.xlsx",
+        "sha256": "9f4d68bb93387fb2db5d34a4274380ebd9e75bf2292f7509f18c91e3a6cdf7f2"
+      }
+    ],
+    "precision": "Canonical spectra use float32; originals retained unchanged.",
+    "notes": [
+      "Physical sample identity unavailable: sample_id is a technical row identity. Original labels are preserved; group repetitions before train/test evaluation.",
+      "Spectral processing state: unknown; do not assume raw measurements."
+    ]
+  },
+  "raw_provenance_files": [
+    {
+      "path": "myspectra/drive-download-20261008T094026Z-1-001/raw_collections/Dados_NIR_farinha.xlsx",
+      "sha256": "9f4d68bb93387fb2db5d34a4274380ebd9e75bf2292f7509f18c91e3a6cdf7f2"
+    }
+  ],
+  "window_crop_nm": [
+    950.0,
+    1650.0
+  ],
+  "crop_rule": "inclusive channel subset, no interpolation or resampling",
+  "sources": [
+    {
+      "source_id": "X",
+      "n_samples": 420,
+      "axis_unit": "nm",
+      "axis_min_full": 901.524552,
+      "axis_max_full": 1700.831086,
+      "instrument": null,
+      "signal_type": "auto",
+      "processing_state": "unknown"
+    }
+  ]
+}

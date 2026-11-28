@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_country_sensaifood_grainit_wheat_x",
+  "task_name": "Country · Trigo Grainit · X",
+  "task_type": "classification",
+  "status": "metadata_classification_candidate",
+  "dataset_ids": "sensaifood_grainit_wheat",
+  "source_ids": "X",
+  "target": "Country",
+  "n_labeled_samples": 410,
+  "n_classes": 3,
+  "class_counts": "{\"France\": 53, \"Italy\": 307, \"Russia\": 50}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Country",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}

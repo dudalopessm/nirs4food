@@ -1,0 +1,70 @@
+﻿task_id,task_name,label_source,class_label,n_samples
+cls_cereal_species_grainit,Espécie do cereal · grainit,dataset domain,barley,86
+cls_cereal_species_grainit,Espécie do cereal · grainit,dataset domain,wheat,410
+cls_cereal_species_perten,Espécie do cereal · perten,dataset domain,barley,150
+cls_cereal_species_perten,Espécie do cereal · perten,dataset domain,wheat,150
+cls_country_sensaifood_grainit_barley_x,Country · Cevada Grainit · X,Country,France,45
+cls_country_sensaifood_grainit_barley_x,Country · Cevada Grainit · X,Country,Italy,41
+cls_country_sensaifood_grainit_wheat_x,Country · Trigo Grainit · X,Country,France,53
+cls_country_sensaifood_grainit_wheat_x,Country · Trigo Grainit · X,Country,Italy,307
+cls_country_sensaifood_grainit_wheat_x,Country · Trigo Grainit · X,Country,Russia,50
+cls_country_sensaifood_perten_barley_x,Country · Cevada Perten · X,Country,Croatia,23
+cls_country_sensaifood_perten_barley_x,Country · Cevada Perten · X,Country,Denmark,18
+cls_country_sensaifood_perten_barley_x,Country · Cevada Perten · X,Country,Slovenia,16
+cls_country_sensaifood_perten_barley_x,Country · Cevada Perten · X,Country,Sweden,53
+cls_country_sensaifood_perten_barley_x,Country · Cevada Perten · X,Country,US,40
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,Australia,6
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,Canada,29
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,Norway,1
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,Spain,57
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,Sweden,16
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,UK,36
+cls_country_sensaifood_perten_wheat_x,Country · Trigo Perten · X,Country,US,5
+cls_country_wheat_don_intact_milled_xintact,Country · Trigo DON intacto e moído · Xintact,Country,Austria,291
+cls_country_wheat_don_intact_milled_xintact,Country · Trigo DON intacto e moído · Xintact,Country,France,117
+cls_country_wheat_don_intact_milled_xmilled,Country · Trigo DON intacto e moído · Xmilled,Country,Austria,291
+cls_country_wheat_don_intact_milled_xmilled,Country · Trigo DON intacto e moído · Xmilled,Country,France,117
+cls_semolina_brand,Marca/aba da sêmola,input_sheet,Renata,420
+cls_semolina_brand,Marca/aba da sêmola,input_sheet,SM,420
+cls_semolina_brand,Marca/aba da sêmola,input_sheet,Venturelli,420
+cls_spectrometer_sensaifood_perten_barley_x,Spectrometer · Cevada Perten · X,Spectrometer,Perten_DA7200,124
+cls_spectrometer_sensaifood_perten_barley_x,Spectrometer · Cevada Perten · X,Spectrometer,Perten_DA72xx,16
+cls_spectrometer_sensaifood_perten_barley_x,Spectrometer · Cevada Perten · X,Spectrometer,Perten_DA7440,10
+cls_spectrometer_sensaifood_perten_wheat_x,Spectrometer · Trigo Perten · X,Spectrometer,Perten_DA7200,141
+cls_spectrometer_sensaifood_perten_wheat_x,Spectrometer · Trigo Perten · X,Spectrometer,Perten_DA7250,1
+cls_spectrometer_sensaifood_perten_wheat_x,Spectrometer · Trigo Perten · X,Spectrometer,Perten_DA7300,8
+cls_variety_sensaifood_perten_wheat_x,Variety · Trigo Perten · X,Variety,Canadian Hard R,29
+cls_variety_sensaifood_perten_wheat_x,Variety · Trigo Perten · X,Variety,Durum,22
+cls_variety_sensaifood_perten_wheat_x,Variety · Trigo Perten · X,Variety,Wheat,99
+cls_wheat_sample_preparation,Preparo da amostra · trigo DON,source_id,intact,408
+cls_wheat_sample_preparation,Preparo da amostra · trigo DON,source_id,milled,408
+cls_year_sensaifood_grainit_barley_x,Year · Cevada Grainit · X,Year,2017,41
+cls_year_sensaifood_grainit_barley_x,Year · Cevada Grainit · X,Year,2021,45
+cls_year_sensaifood_grainit_wheat_x,Year · Trigo Grainit · X,Year,2016,271
+cls_year_sensaifood_grainit_wheat_x,Year · Trigo Grainit · X,Year,2017,19
+cls_year_sensaifood_grainit_wheat_x,Year · Trigo Grainit · X,Year,2020,50
+cls_year_sensaifood_grainit_wheat_x,Year · Trigo Grainit · X,Year,2021,70
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,0,48
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,2004,16
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,2006,34
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,2009,23
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,2011,19
+cls_year_sensaifood_perten_barley_x,Year · Cevada Perten · X,Year,2016,10
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2002,29
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2006,8
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2007,57
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2008,14
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2011,41
+cls_year_sensaifood_perten_wheat_x,Year · Trigo Perten · X,Year,2014,1
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2019,10
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2020,10
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2021,127
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2022,177
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2023,38
+cls_year_wheat_don_intact_milled_xintact,year · Trigo DON intacto e moído · Xintact,year,2024,46
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2019,10
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2020,10
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2021,127
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2022,177
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2023,38
+cls_year_wheat_don_intact_milled_xmilled,year · Trigo DON intacto e moído · Xmilled,year,2024,46

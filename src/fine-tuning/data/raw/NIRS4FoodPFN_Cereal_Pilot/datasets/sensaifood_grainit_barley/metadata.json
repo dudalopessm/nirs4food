@@ -1,0 +1,182 @@
+{
+  "dataset_id": "sensaifood_grainit_barley",
+  "display_name": "Cevada Grainit",
+  "descriptor": {
+    "schema_version": "2.0",
+    "id": "sensaifood_grainit_barley",
+    "name": "sensaifood grainit barley",
+    "description": "Imported from newspectra_1. Processing state: unknown. See local provenance and reports.",
+    "domain": "barley",
+    "keywords": [],
+    "citation": null,
+    "sources": [
+      {
+        "source_id": "X",
+        "name": "X",
+        "vendor": null,
+        "instrument_name": "AuroraNIR",
+        "modality": "NIR",
+        "axis_unit": "nm",
+        "axis_min": 950.0,
+        "axis_max": 1650.0,
+        "axis_resolution": null,
+        "signal_type": "auto",
+        "n_observations": 86,
+        "n_variables": 351
+      }
+    ],
+    "variables": [
+      {
+        "name": "original_id",
+        "role": "metadata",
+        "type": "text",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Spectrometer",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Cereal",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Variety",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Country",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Year",
+        "role": "metadata",
+        "type": "categorical",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Moisture",
+        "role": "target",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      },
+      {
+        "name": "Protein",
+        "role": "target",
+        "type": "numeric",
+        "unit": null,
+        "classes": null
+      }
+    ],
+    "ids": {
+      "observation_id": "observation_id",
+      "sample_id": "sample_id",
+      "sample_id_available": true
+    },
+    "alignment_level": "observation",
+    "splits": [],
+    "tier": "private",
+    "versions": {
+      "content": "1.0.0",
+      "schema_protocol": "2.0"
+    },
+    "provenance": {
+      "contributor": "Original contributor not established from files alone",
+      "collection_date": null,
+      "reference_method": null,
+      "lab_protocol": null,
+      "raw_sha256": [
+        "8948c63b1cdb6af8a824cc3570094ad1f43410c9ff6b306a9f670c0ee0f875b9"
+      ],
+      "ingest_reader": "organize_newspectra",
+      "ingest_reader_version": "1.0.0",
+      "conversion_status": "ok",
+      "warnings": [
+        "CSV Barley_sensAIfood_Grainit.csv; Zenodo source: https://zenodo.org/records/15838272. Metadata workbook remains in the preserved ZIP.",
+        "No open SPDX license is shown on the Zenodo record; local tier remains private pending rights confirmation.",
+        "Zero-valued reference measurements are preserved as reported; no imputation or row filtering was applied.",
+        "Processing state is unknown; confirm raw/preprocessed status before using as a raw-spectra prior."
+      ],
+      "known_exclusions": null
+    },
+    "governance": {
+      "license": "LicenseRef-not-cleared",
+      "owner_steward": null,
+      "redistribution_rights": null,
+      "consent_ethics_status": null,
+      "anonymization_status": null,
+      "permitted_use": null,
+      "access_policy": "Local use; verify source dataset license before redistribution"
+    },
+    "origin_sources": [],
+    "publications": [],
+    "datacite": null,
+    "dataverse": {
+      "instance": "https://entrepot.recherche.data.gouv.fr",
+      "doi": null,
+      "dataset_version": null
+    },
+    "retrieval": {
+      "schema_version": "1.0",
+      "status": "documented_only",
+      "public_retrievable": null,
+      "public_redistributable": null,
+      "canonical_hosted": false,
+      "routes": [],
+      "blockers": [],
+      "notes": null
+    },
+    "reproducibility": {},
+    "generation": null
+  },
+  "provenance": {
+    "processing_state": "unknown",
+    "original_paths": [
+      "myspectra_organized/reports/external_food_sources/raw/sensAIfood_Grainit.zip"
+    ],
+    "notes": [
+      "CSV Barley_sensAIfood_Grainit.csv; Zenodo source: https://zenodo.org/records/15838272. Metadata workbook remains in the preserved ZIP.",
+      "No open SPDX license is shown on the Zenodo record; local tier remains private pending rights confirmation.",
+      "Zero-valued reference measurements are preserved as reported; no imputation or row filtering was applied.",
+      "Processing state is unknown; confirm raw/preprocessed status before using as a raw-spectra prior."
+    ],
+    "sample_id_available": true,
+    "n_observations": 86,
+    "n_samples": 86
+  },
+  "raw_provenance_files": [
+    "myspectra_organized/reports/external_food_sources/raw/sensAIfood_Grainit.zip"
+  ],
+  "window_crop_nm": [
+    950.0,
+    1650.0
+  ],
+  "crop_rule": "inclusive channel subset, no interpolation or resampling",
+  "sources": [
+    {
+      "source_id": "X",
+      "n_samples": 86,
+      "axis_unit": "nm",
+      "axis_min_full": 950.0,
+      "axis_max_full": 1650.0,
+      "instrument": "AuroraNIR",
+      "signal_type": "auto",
+      "processing_state": "unknown"
+    }
+  ]
+}

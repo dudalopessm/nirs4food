@@ -1,0 +1,16 @@
+{
+  "task_id": "cls_spectrometer_sensaifood_perten_wheat_x",
+  "task_name": "Spectrometer · Trigo Perten · X",
+  "task_type": "classification",
+  "status": "diagnostic_metadata_candidate",
+  "dataset_ids": "sensaifood_perten_wheat",
+  "source_ids": "X",
+  "target": "Spectrometer",
+  "n_labeled_samples": 150,
+  "n_classes": 3,
+  "class_counts": "{\"Perten_DA7200\": 141, \"Perten_DA7250\": 1, \"Perten_DA7300\": 8}",
+  "recommended_window_nm": "950–1650",
+  "label_origin": "Spectrometer",
+  "split_advice": "Estratificar por classe; procurar IDs de lote/duplicatas antes de dividir.",
+  "caution": "Rótulo de metadado; não representa propriedade química medida. Verificar confusão com origem, ano e instrumento."
+}
