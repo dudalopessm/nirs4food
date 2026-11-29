@@ -1,6 +1,3 @@
 .venv/
 .env
-src/fine-tuning/data/src/fine-tuning/data/raw/
-src/fine-tuning/data/benchmark/
-src/fine-tuning/data/benchmark_generalizacao/
 src/fine-tuning/data/
