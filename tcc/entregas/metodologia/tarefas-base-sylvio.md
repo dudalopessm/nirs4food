@@ -1,6 +1,6 @@
 # Seleção de tarefas: pacote de cereais
 
-Atualizado em 27/11/2026 com o retorno do orientador. As decisões sobre o DON estão em `decisoes-don.md` e as da proteína em `decisoes-grainit-perten.md`.
+Atualizado em 27/11/2026 com o retorno do orientador e em 28/11/2026 com a volta da umidade do Trigo Perten ao benchmark (decisão I10 de `decisoes-implementacao-tarefas-sylvio.md`). As decisões sobre o DON estão em `decisoes-don.md` e as da proteína em `decisoes-grainit-perten.md`.
 
 ## Bases e tarefas
 
@@ -11,7 +11,7 @@ Seis bases entram no leave-one-base-out. As três sêmolas contam como uma base 
 | Cevada Grainit | umidade, proteína | — |
 | Trigo Grainit | umidade, proteína | — |
 | Cevada Perten | umidade, proteína | — |
-| Trigo Perten | proteína | trigo duro × comum (Espanha 2007: 22 duro, 35 comum)¹ |
+| Trigo Perten | umidade, proteína | trigo duro × comum (Espanha 2007: 22 duro, 35 comum)¹ |
 | Trigo DON | DON (Box-Cox) | DON ≥ 1000 µg/kg |
 | Sêmolas | — | nível de adição de fibra (0 / 3,5 / 7%) |
 
@@ -35,7 +35,7 @@ Uma tarefa entra no benchmark principal se passar nos critérios 1 a 5 e não es
 3. **Pelo menos 5 amostras por classe** (contadas por grupo quando o split é agrupado). É o mínimo para que cada um dos 5 folds de teste da CV estratificada tenha ao menos um exemplo de cada classe, o que é necessário porque as métricas são calculadas por fold. Exceção: nas sêmolas, a classe 0% tem 3 grupos. Ali as métricas são agregadas sobre as predições fora-do-fold (ver "Cuidados no split"), e basta que a classe esteja em todos os folds de treino, o que vale com 3 grupos e 5 folds.
 4. **Sem redundância.** O DON intacto e o moído são as mesmas 408 amostras e contam como uma tarefa.
 5. **Uma base por tarefa.** Assim a base inteira pode ficar de fora no teste.
-6. **Fora do benchmark principal por orientação.** Ano, espectrômetro, espécie, preparo, marca, país e a umidade do Trigo Perten saem do benchmark principal (decisão do orientador, 26/11/2026). Os rótulos ficam para as análises de generalização. Não há limiar de saturação. Para essas tarefas, reporto como descrição a medida N3 na classificação e a S3 na regressão (erro do 1-NN em leave-one-out), calculada excluindo a própria amostra e todas as suas repetições (ação 4).
+6. **Fora do benchmark principal por orientação.** Ano, espectrômetro, espécie, preparo, marca e país saem do benchmark principal (decisão do orientador, 26/11/2026). A umidade do Trigo Perten fica no benchmark: a mensagem do orientador não a cita, e a exclusão tinha sido atribuída a ele por engano (I10). Os rótulos ficam para as análises de generalização. Não há limiar de saturação. Para essas tarefas, e também para a umidade do Trigo Perten, reporto como descrição a medida N3 na classificação e a S3 na regressão (erro do 1-NN em leave-one-out), calculada excluindo a própria amostra e todas as suas repetições (ação 4).
 
 ## Cuidados no split
 
@@ -75,13 +75,13 @@ Correspondência entre base e pasta em `raw/.../datasets/`:
 
 | # | Ação | Por quê |
 |---|---|---|
-| 0 | Recriar as regressões de umidade e proteína das bases Grainit e Perten (exceto umidade do Trigo Perten) | São as tarefas de regressão do benchmark. |
+| 0 | Recriar as regressões de umidade e proteína das bases Grainit e Perten, inclusive a umidade do Trigo Perten (I10) | São as tarefas de regressão do benchmark. |
 | 1 | Criar a tarefa de nível de fibra das sêmolas. O rótulo sai do ID das amostras (ex.: `R_Q80_35_1` = 3,5%) e o grupo é o bloco de 20 espectros | Ainda não existe. |
 | 2 | Criar a tarefa duro × comum a partir da coluna `Variety` (`Durum` × `Wheat`) do Trigo Perten, só Espanha 2007 | Ainda não existe. |
 | 3 | Criar a regressão e a classificação (≥ 1000 µg/kg) do DON a partir do espectro moído e da coluna `Deoxynivalenol`, sem os 4 outliers e com os censurados em 1,95 µg/kg na regressão | Alvos definidos em `decisoes-don.md`. |
-| 4 | Calcular, nas tarefas que saem do benchmark, a medida de complexidade N3: a taxa de erro do 1-NN em leave-one-out (Ho & Basu, 2002, IEEE TPAMI 24(3):289–300, doi:10.1109/34.990132; revisão em Lorena et al., 2019, ACM Comput. Surv. 52(5):1–34, doi:10.1145/3347711). Na umidade do Trigo Perten, que é regressão, usar a medida equivalente S3: o erro quadrático médio do 1-NN, S3 = (1/n) Σ (NN(xᵢ) − yᵢ)² (Lorena et al., 2018, Mach. Learn. 107:209–246, doi:10.1007/s10994-017-5681-1). Ao deixar uma amostra de fora, deixar também todas as suas repetições, como na CV em blocos (Roberts et al., 2017) | Pedido do orientador. Sem excluir as repetições, o vizinho pode ser a própria amostra repetida e o erro fica subestimado. O valor entra só como descrição, sem limiar. |
+| 4 | Calcular, nas tarefas que saem do benchmark, a medida de complexidade N3: a taxa de erro do 1-NN em leave-one-out (Ho & Basu, 2002, IEEE TPAMI 24(3):289–300, doi:10.1109/34.990132; revisão em Lorena et al., 2019, ACM Comput. Surv. 52(5):1–34, doi:10.1145/3347711). Nas tarefas de regressão (o DON com espectro intacto e a umidade do Trigo Perten, que voltou ao benchmark, mas tem a S3 calculada como descrição, I10), usar a medida equivalente S3: o erro quadrático médio do 1-NN, S3 = (1/n) Σ (NN(xᵢ) − yᵢ)² (Lorena et al., 2018, Mach. Learn. 107:209–246, doi:10.1007/s10994-017-5681-1). Ao deixar uma amostra de fora, deixar também todas as suas repetições, como na CV em blocos (Roberts et al., 2017) | Pedido do orientador. Sem excluir as repetições, o vizinho pode ser a própria amostra repetida e o erro fica subestimado. O valor entra só como descrição, sem limiar. |
 | 5 | Rodar PLS/PLS-DA no DON dentro de cada ano e na fibra, com o mesmo split agrupado. A tarefa fica se superar o acaso: teste de permutação dos rótulos com 1000 permutações, p = (nº de permutações com desempenho ≥ o real + 1)/1001 < 0,05 (Ojala & Garriga, 2010, JMLR 11:1833–1863; Lindgren et al., 1996, J. Chemom. 10:521–532). Nas sêmolas, permutar o rótulo por bloco, não por espectro: os blocos são trocados inteiros (whole-block exchangeability; Winkler et al., 2014, NeuroImage 92:381–397, doi:10.1016/j.neuroimage.2014.01.060) | Pedido do orientador. A regra foi definida antes de rodar. |
-| 6 | Criar, separadas das tarefas do benchmark, as tarefas de ano, espectrômetro, espécie, preparo, marca, país, a umidade do Trigo Perten e a versão do DON com espectro intacto | Ficam fora do benchmark, mas os rótulos servem para as análises de generalização. |
+| 6 | Criar, separadas das tarefas do benchmark, as tarefas de ano, espectrômetro, espécie, preparo, marca, país e a versão do DON com espectro intacto (a umidade do Trigo Perten está no benchmark, I10) | Ficam fora do benchmark, mas os rótulos servem para as análises de generalização. |
 | 7 | Harmonizar a proteína: base seca e fator 5,6 (ver `decisoes-grainit-perten.md`) | Sem isso, as escalas da Grainit e da Perten não são comparáveis. |
 
 ## Detalhes para montar as tarefas

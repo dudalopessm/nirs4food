@@ -18,8 +18,8 @@ São 12 tarefas: as 11 de `tarefas-base-sylvio.md` ("Bases e tarefas") mais a um
 | `reg_proteina_trigo_perten` | Trigo Perten | proteína | regressão | `Protein` × 5,6/6,25 (já em base seca) | 150 | amostra |
 | `cls_duro_comum_trigo_perten` | Trigo Perten | duro × comum | classificação | `Variety`: `Durum` × `Wheat`, só Espanha 2007 | 57 (22 / 35) | amostra |
 | `reg_don` | Trigo DON | DON | regressão | `Deoxynivalenol`, censurados = 1,95 µg/kg | 404 | `sample_id` |
-| `cls_don_1000` | Trigo DON | DON ≥ 1000 µg/kg | classificação | `Deoxynivalenol` ≥ 1000 | 404 (120 / 284) | `sample_id` |
-| `cls_fibra_semolas` | Sêmolas | nível de adição de fibra | classificação | 0 / 3,5 / 7%, tirado de `original_id` | 1260 (60 / 600 / 600) | bloco (63) |
+| `cls_don_1000` | Trigo DON | DON ≥ 1000 µg/kg | classificação | `Deoxynivalenol` ≥ 1000; rótulos `acima_1000` / `abaixo_1000` | 404 (120 / 284) | `sample_id` |
+| `cls_fibra_semolas` | Sêmolas | nível de adição de fibra | classificação | `0%` / `3.5%` / `7%`, tirado de `original_id` | 1260 (60 / 600 / 600) | bloco (63) |
 
 Sensibilidade do DON (`decisoes-don.md` §2, decisão I8): `reg_don_sens_loq` (censurados = 3,9, 404 amostras) e `reg_don_sens_sem_censurados` (375 amostras). As três configs de regressão do DON têm a coluna `censurado`.
 
@@ -64,15 +64,23 @@ Pela legenda da aba `Nomenclatura` (`provenance/originals/Dados_NIR_farinha.xlsx
 | I7 | 28/11/2026 | No Trigo Grainit, `0` em `Moisture` ou `Protein` é valor faltante. A amostra sai só da tarefa afetada: umidade 398 (Infratec 295) e proteína 395 (Infratec 292). | Ver "Zeros no Trigo Grainit". |
 | I8 | 28/11/2026 | As variantes de sensibilidade do DON (`decisoes-don.md` §2) viram configs separadas: `reg_don` (principal), `reg_don_sens_loq` e `reg_don_sens_sem_censurados`. Todas trazem as colunas `censurado` e `don_reportado` (o texto original, ex.: `<3.9`). | A regra de substituição fica só no código que cria as tarefas, e cada variante pode ser conferida pelas contagens. A coluna `censurado` permite calcular as métricas só nas amostras não censuradas. |
 | I9 | 28/11/2026 | As sêmolas ficam com uma linha por espectro (1260 linhas) e grupo por bloco. Não se tira a média dos 20 espectros de cada bloco. | Segue o que já está decidido em `tarefas-base-sylvio.md` ("Cuidados no split"), cujas regras de métrica e de permutação foram feitas para os blocos de 20 espectros. || I10 | 28/11/2026 | A umidade do Trigo Perten entra no benchmark (`reg_umidade_trigo_perten`, 150 amostras). | Ver "Umidade do Trigo Perten: um mal-entendido". |
+| I10 | 28/11/2026 | A umidade do Trigo Perten entra no benchmark (`reg_umidade_trigo_perten`, 150 amostras). | A exclusão estava atribuída ao orientador, mas a mensagem dele não a cita. Ver "Umidade do Trigo Perten: um mal-entendido". |
 | I11 | 28/11/2026 | Todas as tarefas usam o recorte 950–1650 nm (`sources/*_950_1650nm.csv`), não a faixa completa. | Ver "Faixa espectral". |
 | I12 | 28/11/2026 | Nesta etapa só são criadas as 12 tarefas do benchmark. A ação 6 (tarefas de generalização) fica para depois. As ações 4 e 5 (N3/S3 e PLS/PLS-DA) vêm depois que as tarefas estiverem prontas. | Os rótulos da ação 6 continuam no raw, então nada se perde. A ação 5 usa tarefas do benchmark (DON dentro do ano, fibra). |
+| I13 | 28/11/2026 | Não se remove nenhum outlier além dos já definidos: os 4 do DON (marcados e removidos pelos autores da base, `decisoes-don.md` §3) e os valores impossíveis (zeros, I7). Amostras atípicas mas possíveis, como a `370` do Trigo Grainit (achado A2), ficam. | Segue Reiter et al. (2026, arXiv:2605.21544, seção 2.1): "No explicit removal of outliers was performed during dataset construction or model evaluation". Uma exclusão sem critério definido antes de ver os resultados seria uma escolha a posteriori. As análises de robustez do mesmo artigo (seção 2.6: outliers espectrais por T² de Hotelling só no teste e extrapolação do alvo fora da faixa da calibração) podem entrar na etapa de avaliação sem mudar as tarefas. |
+| I14 | 28/11/2026 | Os rótulos das classificações são texto que não parece número: fibra `0%`, `3.5%`, `7%`; DON `acima_1000` (DON ≥ 1000 µg/kg) e `abaixo_1000` (inclui os censurados); duro × comum `duro`, `comum`. | CSV não guarda tipo. Com `0`/`3.5`/`7` e `0`/`1`, o `datasets` (e o pandas) leram o `alvo` como número, e a fibra passaria por regressão (a classificação foi a decisão da autora com o orientador). Declarar `ClassLabel` no card exigiria listar todas as colunas espectrais e só corrigiria o `datasets`. |
+| I15 | 28/11/2026 | As tarefas da ação 6 ficam num dataset separado, `src/fine-tuning/data/benchmark_generalizacao/`, no mesmo formato do benchmark (I5), criadas na seção 7 do notebook 01. São 20 configs: ano e país em 5 bases (Grainit cevada/trigo, Perten cevada/trigo, DON), espectrômetro nas 2 Perten, espécie cevada × trigo na Grainit e na Perten, preparo intacto × moído no DON, marca nas sêmolas e as 4 tarefas do DON com espectro intacto. Valem as mesmas exclusões do benchmark (I6, os 4 outliers do DON). Ano e país do DON usam o espectro moído. Rótulos de ano viram `ano_2021` etc. (I14). A umidade do Trigo Perten não é repetida, porque já está no benchmark (I10). | Escolha da autora entre as opções apresentadas. A espécie junta duas bases do mesmo instrumento, fora do critério 5 de propósito, porque é assim que o rótulo existe. A Grainit não tem tarefa de espectrômetro, porque o campo é constante (`metadata/excluded_class_candidates.csv`). |
+| I16 | 28/11/2026 | Na Cevada Perten, `Year = 0` (48 amostras) é ano ausente. Essas amostras saem só da tarefa de ano (`cls_ano_cevada_perten`: 102). | Nenhum ano real é 0. Mesmo tratamento dos zeros do Trigo Grainit (I7). Escolha da autora. |
+| I17 | 28/11/2026 | Nas tarefas da ação 6, as classes raras ficam: Norway (1), `Perten_DA7250` (1) e 2014 (1), no Trigo Perten. | As tarefas são descritivas, sem limiar (critério 6), e o N3 em leave-one-out funciona com 1 amostra (que sempre conta como erro). Escolha da autora. |
+| I18 | 28/11/2026 | Ação 5: PLS-DA = PLS2 sobre os rótulos em one-hot, só com centragem na média, classe = maior valor previsto. Split `StratifiedGroupKFold` de 5 folds por `group_id`. Nº de componentes entre 1 e 15, escolhido por CV agrupada interna em cada fold de treino (maior balanced accuracy; no empate, o menor). Métrica: balanced accuracy sobre as predições fora-do-fold juntas, no DON e na fibra. Permutação por grupo, refazendo folds e escolha de componentes em cada uma. DON fica se superar o acaso em 3 ou 4 dos 4 anos. | Os documentos não definiam métrica nem modelo. A balanced accuracy não premia chutar a classe majoritária (DON 2021: 17 × 109). A agregação fora-do-fold segue "Cuidados no split" (Forman & Scholz, 2010). Escolha da autora. Código em `02_pls_permutacao_complexidade.ipynb`, ainda não rodado. |
+| I19 | 28/11/2026 | Ação 4: antes do 1-NN, cada canal espectral vai para [0, 1] (min–max dentro da tarefa; canal constante vira 0). Na S3, o alvo também vai para [0, 1]. Distância euclidiana, a mesma no N3 e na S3. N3 e S3 excluem todas as linhas do mesmo `group_id`. Tarefas: as 20 da ação 6 e `reg_umidade_trigo_perten`. | Segue Lorena et al. (2018, Mach. Learn. 107:209–246; PDF em `papers/lorena-data-complexity-meta-features.pdf`), fim da §3: "Data should be normalized between [0, 1] before the application of these measures […]. Normalization is required for all measures that compute some distance between examples". Nos experimentos (§4), as saídas também são normalizadas para [0, 1]. O artigo usa a distância euclidiana em S1 e S2 e não a especifica na S3. Conferido no PDF em 28/11/2026; a autora escolheu seguir o artigo. Substitui a versão anterior desta decisão (canais sem normalizar). |
 
 ### Umidade do Trigo Perten: um mal-entendido (I10)
 
 - **O que estava escrito:** o critério 6 de `tarefas-base-sylvio.md` diz que "a umidade do Trigo Perten sai do benchmark principal (decisão do orientador, 26/11/2026)", e as ações 0, 4 e 6 seguem essa regra.
 - **O que se verificou:** a mensagem do orientador que trata das tarefas cita ano, espécie, marca e país, mas não a umidade do Trigo Perten. Também não há registro do motivo em nenhum outro arquivo do projeto, nem no histórico do git. Uma hipótese, não confirmada: a tarefa pode ter saído pela regra de "tarefa já resolvida" (r² ≥ 0,90 com um único comprimento de onda), que a autora havia proposto ao orientador. O próprio critério 6, porém, diz que "não há limiar de saturação".
 - **Decisão:** incluir a tarefa. São 150 amostras, alvo `Moisture`, sem zeros.
-- **Pendente:** a autora corrige o critério 6 e as ações 0, 4 e 6 de `tarefas-base-sylvio.md`.
+- **Corrigido em 28/11/2026** em `tarefas-base-sylvio.md`: tabela de bases, critério 6 e ações 0, 4 e 6. A S3 continua sendo calculada nessa tarefa, só como descrição (I19).
 
 ### Faixa espectral (I11)
 
@@ -125,3 +133,17 @@ Achados da exploração do raw que não mudam nenhuma tarefa, mas que devem ser 
 - **Decisão:** nada a fazer. O par fica nos dados, e o texto justifica por que ele não vaza.
 - **Impacto:** nenhum no split. Os dois espectros são do mesmo bloco (`R_Q80_7`), e o bloco fica sempre inteiro do mesmo lado. É o único par idêntico nas 1260 sêmolas.
 - **No texto:** registrar que existe um par de espectros idênticos dentro de um bloco, possivelmente uma leitura duplicada, e que o agrupamento por bloco impede que ele vaze entre treino e validação.
+
+### A2. Umidade de 4,11% no Trigo Grainit
+
+- **O quê:** a amostra `370` (Rússia 2020) tem `Moisture = 4.11`. É a única abaixo de 8,4% na base. A seguinte é 8,42, e as outras da Rússia 2020 ficam entre 8,4 e 15. Está abaixo de toda a umidade das outras bases (o mínimo é 6,37%, na Cevada Perten).
+- **Onde:** `datasets/sensaifood_grainit_wheat/samples.csv`.
+- **Decisão:** fica (I13). Como a umidade dela entra na base seca, a proteína dessa amostra também depende desse valor.
+- **No texto:** registrar como amostra atípica mantida. Quando o Trigo Grainit for a base de teste, ela cai no subconjunto de extrapolação (alvo fora da faixa da calibração).
+
+### A3. País e ano coincidem na Cevada Grainit
+
+- **O quê:** depois de tirar as duplicatas (I6), as 35 amostras da França são todas de 2021 e as 31 da Itália são todas de 2017.
+- **Onde:** `datasets/sensaifood_grainit_barley/samples.csv`. O notebook 01 confere isso com um assert (seção 7.7).
+- **Decisão:** nada a fazer nas tarefas. `cls_pais_cevada_grainit` e `cls_ano_cevada_grainit` são a mesma partição com nomes diferentes.
+- **No texto:** registrar que, nessa base, não dá para separar o efeito de país do efeito de ano. O N3 das duas tarefas vai sair igual.
