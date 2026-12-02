@@ -1,6 +1,6 @@
 # Seleção de tarefas: pacote de cereais
 
-Atualizado em 27/11/2026 com o retorno do orientador e em 28/11/2026 com a volta da umidade do Trigo Perten ao benchmark (decisão I10 de `decisoes-implementacao-tarefas-sylvio.md`). As decisões sobre o DON estão em `decisoes-don.md` e as da proteína em `decisoes-grainit-perten.md`.
+Atualizado em 27/11/2026 com o retorno do orientador, em 28/11/2026 com a volta da umidade do Trigo Perten ao benchmark (decisão I10 de `decisoes-implementacao-tarefas-sylvio.md`) em 30/11/2026 com os resultados das ações 4 e 5: a classificação DON ≥ 1000 µg/kg saiu do benchmark (decisão I20). Em 01/12/2026 entraram as decisões I23 a I27, vindas da exploração de bases novas: saem os pares com alvos iguais na Grainit e na Perten, a janela 950–1650 nm é descartada (o DON passa a 1100–2499,5 nm e as sêmolas a 901,5–1700,8 nm), e as ações 4 e 5 são refeitas. As decisões sobre o DON estão em `decisoes-don.md` e as da proteína em `decisoes-grainit-perten.md`.
 
 ## Bases e tarefas
 
@@ -12,13 +12,15 @@ Seis bases entram no leave-one-base-out. As três sêmolas contam como uma base 
 | Trigo Grainit | umidade, proteína | — |
 | Cevada Perten | umidade, proteína | — |
 | Trigo Perten | umidade, proteína | trigo duro × comum (Espanha 2007: 22 duro, 35 comum)¹ |
-| Trigo DON | DON (Box-Cox) | DON ≥ 1000 µg/kg |
+| Trigo DON | DON (Box-Cox) | — (DON ≥ 1000 µg/kg saiu pela ação 5)² |
 | Sêmolas | — | nível de adição de fibra (0 / 3,5 / 7%) |
 
 ¹ O tipo de trigo muda o limite legal de DON: 1000 µg/kg para grãos não processados em geral e 1500 µg/kg para trigo duro (Regulamento (UE) 2024/1022, itens 1.4.1 e 1.4.2).
 
+² O PLS-DA superou o acaso em 2 dos 4 anos, e a regra fixada antes de rodar pedia 3 (ver "Resultado da ação 5"). A tarefa continua criada, fora do benchmark, em `benchmark_generalizacao/` (decisão I20).
+
 - **Regressão:** 5 bases. Ajuste em 4, teste em 1. Métricas: MAE, RMSE e R², como na contextualização.
-- **Classificação:** 3 bases (Trigo Perten, Trigo DON e Sêmolas). Ajuste em 2, teste em 1.
+- **Classificação:** 2 bases (Trigo Perten e Sêmolas). Ajuste em 1, teste em 1. Antes da ação 5 eram 3 (com o Trigo DON); ver "Pendências para o orientador".
 
 ## O que mudou em relação à versão anterior
 
@@ -35,7 +37,7 @@ Uma tarefa entra no benchmark principal se passar nos critérios 1 a 5 e não es
 3. **Pelo menos 5 amostras por classe** (contadas por grupo quando o split é agrupado). É o mínimo para que cada um dos 5 folds de teste da CV estratificada tenha ao menos um exemplo de cada classe, o que é necessário porque as métricas são calculadas por fold. Exceção: nas sêmolas, a classe 0% tem 3 grupos. Ali as métricas são agregadas sobre as predições fora-do-fold (ver "Cuidados no split"), e basta que a classe esteja em todos os folds de treino, o que vale com 3 grupos e 5 folds.
 4. **Sem redundância.** O DON intacto e o moído são as mesmas 408 amostras e contam como uma tarefa.
 5. **Uma base por tarefa.** Assim a base inteira pode ficar de fora no teste.
-6. **Fora do benchmark principal por orientação.** Ano, espectrômetro, espécie, preparo, marca e país saem do benchmark principal (decisão do orientador, 26/11/2026). A umidade do Trigo Perten fica no benchmark: a mensagem do orientador não a cita, e a exclusão tinha sido atribuída a ele por engano (I10). Os rótulos ficam para as análises de generalização. Não há limiar de saturação. Para essas tarefas, e também para a umidade do Trigo Perten, reporto como descrição a medida N3 na classificação e a S3 na regressão (erro do 1-NN em leave-one-out), calculada excluindo a própria amostra e todas as suas repetições (ação 4).
+6. **Fora do benchmark principal por orientação.** Ano, espectrômetro, espécie, preparo, marca e país saem do benchmark principal (decisão do orientador, 26/11/2026). A umidade do Trigo Perten fica no benchmark: a mensagem do orientador não a cita, e a exclusão tinha sido atribuída a ele por engano (I10). Os rótulos ficam para as análises de generalização. A classificação DON ≥ 1000 µg/kg saiu depois, pela ação 5 (I20), e recebe o mesmo tratamento. Não há limiar de saturação. Para essas tarefas, e também para a umidade do Trigo Perten, reporto como descrição a medida N3 na classificação e a S3 na regressão (erro do 1-NN em leave-one-out), calculada excluindo a própria amostra e todas as suas repetições (ação 4).
 
 ## Cuidados no split
 
@@ -49,12 +51,13 @@ Decidido em 27/11/2026.
 
 - **Teste externo:** leave-one-base-out. A base deixada de fora é o teste e nunca entra na seleção de modelo nem no pré-processamento.
 - **Seleção de modelo:** CV estratificada e agrupada com 5 folds, feita nas bases de calibração juntas. Os grupos seguem "Cuidados no split", e as repetições nunca ficam dos dois lados. A estratificação é pela classe na classificação. Hiperparâmetros, pré-processamento, λ da Box-Cox e número de épocas do ajuste fino são escolhidos só aí. Depois, o modelo é reajustado em toda a calibração e avaliado uma única vez na base de teste.
+- **Pré-processamento na seleção de modelo (I27):** a grade não tem "sem pré-processamento". Todo modelo recebe SNV, MSC ou derivada de Savitzky-Golay: o TabPFN (contexto e ajuste fino) e os modelos de comparação (PLS, Ridge, PLS-DA). Isso não vale para o PLS-DA de triagem da ação 5 (I18, só centragem) nem para a medida da ação 4.
 - **Sem SPXY nem partições originais.** O SPXY (Galvão et al., 2005, Talanta 67:736–740) foi feito para alvo contínuo. Ele não estratifica por classe e escolhe amostra por amostra, então separaria as repetições. Como o teste externo já é a base inteira deixada de fora, uma partição dentro da base não é necessária.
-- **Por que juntar as bases na CV, em vez de usar leave-one-base-out também por dentro:** Gulrajani & Lopez-Paz (2021, *In Search of Lost Domain Generalization*, ICLR; arXiv:2007.01434) comparam três formas de seleção de modelo em generalização de domínio: validação nos domínios de treino (validação de cada domínio de treino juntada), leave-one-domain-out e oráculo no domínio de teste. A validação nos domínios de treino superou o leave-one-domain-out em vários datasets e algoritmos (seção 5.1, "Claim 3", e Tabela 3). Os autores ressalvam que isso não prova que seja a forma certa de ajustar hiperparâmetros. Além disso, na classificação só restam 2 bases de calibração, o que daria uma CV interna de 2 folds.
+- **Por que juntar as bases na CV, em vez de usar leave-one-base-out também por dentro:** Gulrajani & Lopez-Paz (2021, *In Search of Lost Domain Generalization*, ICLR; arXiv:2007.01434) comparam três formas de seleção de modelo em generalização de domínio: validação nos domínios de treino (validação de cada domínio de treino juntada), leave-one-domain-out e oráculo no domínio de teste. A validação nos domínios de treino superou o leave-one-domain-out em vários datasets e algoritmos (seção 5.1, "Claim 3", e Tabela 3). Os autores ressalvam que isso não prova que seja a forma certa de ajustar hiperparâmetros. Além disso, na classificação só resta 1 base de calibração (eram 2 antes da saída do DON, I20), o que nem permitiria uma CV leave-one-base-out interna.
 
 ## O que precisa ser feito no código
 
-Nada disso foi executado ainda. Os dados estão em `src/fine-tuning/data/`:
+**Situação em 30/11/2026:** todas as ações foram executadas. As ações 0 a 3, 6 e 7 estão no notebook `src/fine-tuning/notebooks/01_criar_tarefas.ipynb`, e as ações 4 e 5 no `02_pls_permutacao_complexidade.ipynb`. Os resultados estão nas seções "Resultado da ação 5" e "Resultado da ação 4", no fim deste arquivo. Os dados estão em `src/fine-tuning/data/`:
 
 - `raw/NIRS4FoodPFN_Cereal_Pilot/`: o pacote original do Sylvio. É a fonte de verdade e não deve ser alterado. O `README.md` dele explica o formato.
   - `datasets/`: uma pasta por base, com `samples.csv` (metadados e alvos) e os espectros.
@@ -114,3 +117,92 @@ Exemplo: `R_Q80_35_2` é farinha Renata com fibra Q80 a 3,5%, espectro 2. O bloc
 O PLS-DA da ação 5 roda em 2021, 2022, 2023 e 2024. 2019 e 2020 ficam de fora pelo critério 3.
 
 **O que o resultado decide.** Leitura da mensagem do orientador ("uma última avaliação com PLS/PLS-DA antes da exclusão definitiva"): o DON dentro do ano e a fibra eram tarefas candidatas à exclusão, por terem sinal perto do acaso. Avaliar dentro do ano tira a confusão entre ano e DON, já que 2022 concentra 90 das 120 amostras acima de 1000. Se o PLS-DA superar o acaso na maioria dos anos avaliados, a classificação do DON fica no benchmark. Se não superar, ela sai de vez. Na fibra vale o mesmo, com uma única avaliação.
+
+## Resultado da ação 5 (rodado em 30/11/2026)
+
+> **Será substituído.** Este resultado é da faixa 950–1650 nm (I11). Com a I24, a ação 5 é refeita na faixa nova (DON em 1100–2499,5 nm, sêmolas em 901,5–1700,8 nm), com a mesma regra, e o resultado novo substitui este (I20). Os CSVs de 30/11 estão em `src/fine-tuning/data/resultados/2026-11-30_faixa_950_1650nm/`.
+
+Notebook `02_pls_permutacao_complexidade.ipynb`, seções 2.3 a 2.6. Arquivos em `src/fine-tuning/data/resultados/`: `acao5_pls_permutacao.csv`, `acao5_distribuicoes_nulas.csv`, `acao5_recall_por_classe.csv` e `acao5_sensibilidade_fibra_*.csv`. Implementação na decisão I18.
+
+**Como ler o teste.** O PLS-DA é avaliado com os rótulos verdadeiros. Depois, os rótulos são embaralhados mil vezes e o procedimento inteiro é refeito a cada vez (folds e escolha do número de componentes). As 1000 balanced accuracies (BA) dos rótulos embaralhados mostram até onde o modelo chega sem sinal nenhum. O p é a fração delas que empatou com a BA real ou a superou: p = (nº ≥ real + 1)/1001.
+
+| Tarefa | Amostras (≥ 1000 / < 1000; ou blocos) | BA real | BA nula média | BA nula p95 | p | Supera o acaso? |
+|---|---|---|---|---|---|---|
+| DON 2021 | 126 (17 / 109) | 0,642 | 0,501 | 0,540 | 0,001 | sim |
+| DON 2022 | 175 (90 / 85) | 0,617 | 0,503 | 0,582 | 0,009 | sim |
+| DON 2023 | 38 (5 / 33) | 0,455 | 0,493 | 0,640 | 0,700 | não |
+| DON 2024 | 46 (7 / 39) | 0,566 | 0,498 | 0,637 | 0,174 | não |
+| Fibra | 1260 (63 blocos) | 0,434 | 0,330 | 0,406 | 0,009 | sim |
+
+Nº de componentes escolhido em cada fold: 2021 9 7 6 11 11; 2022 5 5 6 9 7; 2023 13 10 14 9 10; 2024 6 13 7 12 8; fibra 11 11 11 11 13.
+
+**Decisão (pela regra fixada antes de rodar):**
+
+- **DON ≥ 1000 µg/kg sai do benchmark.** Superou o acaso em 2 dos 4 anos, e a regra pedia 3 ou 4. A tarefa continua criada, fora do benchmark, em `benchmark_generalizacao/cls_don_1000` (I20).
+- **A fibra fica no benchmark.**
+
+**Recall por classe** (seção 2.5). A BA é a média dos recalls das classes, e a média esconde o que acontece em cada uma:
+
+| Tarefa | Recall de cada classe |
+|---|---|
+| DON 2021 | ≥ 1000: 0,29 (5 de 17); < 1000: 0,99 |
+| DON 2022 | ≥ 1000: 0,63; < 1000: 0,60 |
+| DON 2023 | ≥ 1000: 0,00 (0 de 5); < 1000: 0,91 |
+| DON 2024 | ≥ 1000: 0,29 (2 de 7); < 1000: 0,85 |
+| Fibra | 0%: **0,00** (nunca prevista); 3,5%: 0,58; 7%: 0,72 |
+
+**Limitações a declarar no texto:**
+
+- **Poder do teste nos anos pequenos do DON.** Os dois anos que não superaram o acaso são os que têm menos amostras acima de 1000 (5 e 7). Os dois que superaram somam 107 dos 120 positivos. Em 2023, cada fold de treino fica com 4 positivos, e só por acaso a BA já chega a 0,64 (p95 nulo). A regra da maioria dos anos acabou exigindo resultado de anos com pouco poder estatístico. A decisão foi mantida, porque a regra foi fixada antes, e a limitação vai declarada.
+- **Na fibra, o sinal vem só da separação entre 3,5% e 7%.** O PLS-DA nunca prevê 0%: a classe tem 3 blocos (60 espectros) contra 1200 espectros com fibra. A tarefa fica, mas o texto deve dizer que a classe 0% não é detectada pelo PLS-DA.
+
+**Sensibilidade da fibra: permutação dentro de cada marca** (seção 2.6, análise feita depois de ver o resultado, que não muda a decisão). O espectro das sêmolas é dominado pela marca (ver "Resultado da ação 4"). Na permutação fixada, os blocos trocam de rótulo entre marcas, e uma marca pode ficar, por acaso, com mais blocos de um nível. O PLS-DA aproveita isso, e a distribuição nula fica mais larga, o que torna o teste conservador. Na permutação dentro da marca (*exchangeability blocks*, Winkler et al., 2014), cada marca mantém 1 bloco a 0%, 10 a 3,5% e 10 a 7%, como nos dados reais. Com 1000 permutações, a BA nula média caiu de 0,330 para 0,299, o p95 de 0,406 para 0,370, e o p de 0,009 para **0,004**. A conclusão não depende do jeito de permutar.
+
+## Resultado da ação 4 (rodado em 30/11/2026)
+
+> **Será recalculado** nos dados novos (I23 e I24), sem mudar a medida.
+
+Notebook `02_pls_permutacao_complexidade.ipynb`, seção 3. Arquivo `src/fine-tuning/data/resultados/acao4_complexidade.csv`. Implementação na decisão I19.
+
+**O que a medida diz.** Para cada amostra, procura-se a amostra de espectro mais parecido, deixando de fora as repetições dela, e confere-se se o alvo do vizinho também é parecido. Na classificação, o resultado é a fração de vizinhos de outra classe (N3). Na regressão, é o erro quadrático médio entre o alvo da amostra e o do vizinho, com o alvo na escala [0, 1] (S3). Como o valor depende do número de classes e da distribuição do alvo, ele vem ao lado do erro esperado com um vizinho sorteado ao acaso (I21): 1 − Σ p_c² na classificação e 2·Var(y) na regressão. A razão entre os dois é perto de 0 quando a tarefa é trivial e perto de 1 quando o espectro do vizinho não diz nada sobre o alvo.
+
+| Tarefa | Medida | Valor | Acaso | Valor/acaso |
+|---|---|---|---|---|
+| `cls_especie_grainit` | N3 | 0,000 | 0,239 | 0,00 |
+| `cls_preparo_trigo_don` | N3 | 0,000 | 0,500 | 0,00 |
+| `cls_marca_semolas` | N3 | 0,036 | 0,667 | 0,05 |
+| `cls_especie_perten` | N3 | 0,040 | 0,500 | 0,08 |
+| `cls_espectrometro_trigo_perten` | N3 | 0,020 | 0,114 | 0,18 |
+| `cls_ano_cevada_grainit` | N3 | 0,091 | 0,498 | 0,18 |
+| `cls_pais_cevada_grainit` | N3 | 0,091 | 0,498 | 0,18 |
+| `cls_ano_cevada_perten` | N3 | 0,176 | 0,769 | 0,23 |
+| `cls_pais_trigo_don` | N3 | 0,104 | 0,409 | 0,25 |
+| `cls_pais_trigo_grainit` | N3 | 0,110 | 0,408 | 0,27 |
+| `cls_ano_trigo_grainit` | N3 | 0,141 | 0,517 | 0,27 |
+| `cls_pais_trigo_perten` | N3 | 0,240 | 0,746 | 0,32 |
+| `cls_ano_trigo_perten` | N3 | 0,240 | 0,732 | 0,33 |
+| `cls_pais_cevada_perten` | N3 | 0,273 | 0,755 | 0,36 |
+| `cls_espectrometro_cevada_perten` | N3 | 0,120 | 0,301 | 0,40 |
+| `cls_ano_trigo_don` | N3 | 0,280 | 0,692 | 0,40 |
+| `cls_don_1000_intacto` | N3 | 0,349 | 0,418 | 0,84 |
+| `reg_umidade_trigo_perten` | S3 | 0,035 | 0,091 | 0,38 |
+| `reg_don_intacto` | S3 | 0,0084 | 0,0116 | 0,73 |
+| `reg_don_intacto_sens_loq` | S3 | 0,0084 | 0,0116 | 0,73 |
+| `reg_don_intacto_sens_sem_censurados` | S3 | 0,0089 | 0,0120 | 0,74 |
+
+O `cls_don_1000` com espectro moído (fora do benchmark desde a I20) deu 0,359 contra 0,418 ao acaso, ou seja, 0,86.
+
+**O que registrar no texto:**
+
+- **Ano e país da Cevada Grainit têm o mesmo valor (0,091).** Era o esperado pelo achado A3 (`decisoes-implementacao-tarefas-sylvio.md`): depois de I6, as duas tarefas são a mesma partição.
+- **No espectro do DON, o ano e o país são mais fáceis de reconhecer que o próprio DON** (0,40 e 0,25, contra 0,84). Isso justifica a avaliação do DON dentro de cada ano na ação 5: com os anos juntos, um modelo poderia "acertar" o DON reconhecendo 2022.
+- **A S3 do DON só pode ser lida ao lado do valor ao acaso.** O alvo vai de 1,95 a 16 080 µg/kg (mediana 501), e na escala [0, 1] quase todos os valores ficam perto de 0. A S3 parece pequena (0,008), mas é 73% do acaso. A umidade tem S3 maior (0,035) e é mais fácil (38%). As variantes de sensibilidade do DON quase não diferem, porque a troca de 1,95 por 3,9 desaparece numa escala que vai até 16 080.
+- **Nas sêmolas, a marca é quase trivial (0,05), enquanto a fibra é difícil** (BA 0,43 na ação 5). O espectro varia mais entre marcas do que entre níveis de fibra.
+
+## Pendências para o orientador
+
+1. **Avaliar o DON ≥ 1000 com os anos juntos, controlando o ano.** A proposta é um único PLS-DA com todos os anos, permutando os rótulos só dentro de cada ano (*exchangeability blocks*, Winkler et al., 2014). Cada permutação mantém a proporção de positivos de cada ano (2022 com metade, 2021 com 13% etc.). Assim, a vantagem de reconhecer o ano aparece igual no resultado real e nas permutações e se cancela, e o que sobra é o sinal do DON. Com os 120 positivos num teste só, o poder é bem maior que nos anos pequenos separados.
+   - **Por que levar:** a regra da maioria dos anos dependeu de 2023 e 2024, que têm 5 e 7 positivos e quase não tinham como superar o acaso. Nos anos com poder (2021 e 2022), o sinal apareceu.
+   - **Cuidado:** a proposta surgiu depois de ver o resultado. Se for adotada, entra como desvio do plano, registrado com a data e o motivo, e não substitui a regra em silêncio. Ainda não foi implementada.
+2. **A classificação fica com 2 bases** (Trigo Perten, duro × comum, e Sêmolas, fibra). O leave-one-base-out vira "ajusta em 1, testa em 1", com dois alvos diferentes. Vale confirmar se a classificação continua fazendo sentido nesse formato.
+3. **Fibra:** a tarefa fica, mas a classe 0% nunca é prevista pelo PLS-DA. Confirmar se a tarefa fica com as 3 classes ou se vale discutir outra formulação. Qualquer mudança aqui também seria decidida depois de ver o resultado.
