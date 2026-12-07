@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula 3 · TFM em solos (Barkov et al., 2026)</title>
+<style>
+/* Guided lesson shell. Replace the tokens per subject; keep the hierarchy:
+   progress → title → scene → one narration line + one primary action. */
+:root {
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --bg:#f6f5f1;
+  --surface:#fff;
+  --ink:#14161b;
+  --muted:#6b6f78;
+  --faint:#a3a6ad;
+  --line:#e6e3dc;
+  --accent:#3b5bdb;
+  --accent-soft:#e9edff;
+  --accent-ink:#2a44b8;
+  --warm:#f59f00;
+  --warm-soft:#fff3d6;
+  --good:#0c8a5f;
+  --good-soft:#e3f6ee;
+  --bad:#d9480f;
+  --bad-soft:#fdebe2;
+  --radius:20px;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  font-feature-settings:'cv11','ss01';
+  -webkit-font-smoothing:antialiased
+}
+* { box-sizing:border-box }
+html,body { margin:0; height:100% }
+body { background:var(--bg) }
+button,input,select,textarea { font:inherit; color:inherit }
+button { cursor:pointer }
+button:disabled { cursor:default }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px }
+
+.lp { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; height:100dvh; max-width:1360px; margin:0 auto; padding:0 clamp(16px,3vw,44px) }
+.lp-top { display:flex; align-items:center; gap:24px; height:64px }
+.lp-course { margin:0; font-size:14px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30%}
+.lp-progress { flex:1; display:flex; gap:4px }
+.lp-progress button { flex:1; background:none; border:0; padding:12px 0 }
+.lp-progress span { display:block; height:5px; border-radius:99px; background:var(--line) }
+.lp-progress .done span { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-progress [aria-current] span { background:var(--accent) }
+.lp-progress button:hover span { background:var(--faint) }
+
+.lp-stage { display:flex; flex-direction:column; min-height:0; padding-top:6px }
+.lp-kicker { margin:0; font-size:13px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+.lp-stage h1 { margin:6px 0 0; font-size:clamp(28px,3vw,42px); line-height:1.08; font-weight:720; letter-spacing:-.025em; max-width:30ch; text-wrap:balance }
+.lp-scene { position:relative; flex:1; min-height:0; margin:18px 0 12px; background:var(--surface); border-radius:var(--radius); box-shadow:0 1px 2px rgba(20,22,27,.04),0 12px 40px rgba(20,22,27,.06); overflow:hidden; display:flex }
+.lp-scene > * { flex:1; min-width:0 }
+.lp-inputs { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 6px }
+.lp-inputs[hidden] { display:none }
+.lp-label { font-size:15px; font-weight:600; color:var(--muted) }
+.lp-value { font:600 18px var(--mono); min-width:4ch; color:var(--ink) }
+.lp-inputs input[type=range] { width:min(320px,60vw); accent-color:var(--accent) }
+.lp-inputs select { padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface) }
+.lp-choices { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lp-choice { padding:11px 18px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font-size:17px; font-weight:550 }
+.lp-choice:hover { border-color:var(--faint) }
+.lp-choice[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink) }
+
+.lp-bar { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:12px 0 18px; border-top:1px solid var(--line) }
+.lp-narration p { margin:0; min-height:2.8em; display:flex; align-items:center; font-size:clamp(17px,1.45vw,21px); line-height:1.4; font-weight:520; text-wrap:pretty }
+.lp-dots { display:flex; gap:6px; margin-top:4px; height:6px }
+.lp-dots i { width:6px; height:6px; border-radius:99px; background:var(--line) }
+.lp-dots .done { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-dots .now { width:20px; background:var(--accent) }
+.lp-go { display:flex; flex-direction:column; align-items:center; gap:4px }
+.lp-primary { min-width:170px; padding:15px 28px; border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:17px; font-weight:650; box-shadow:0 6px 18px rgba(20,22,27,.18) }
+/* No CSS transitions on anything the timeline or the capture touches: they would run outside seek. */
+.lp-primary:hover:not(:disabled) { background:#000; transform:translateY(-1px) }
+.lp-primary:disabled { background:var(--faint); box-shadow:none }
+.lp-keys { font-size:12px; color:var(--faint) }
+.lp-ghost { background:none; border:0; border-radius:10px; padding:10px 14px; font-size:15px; font-weight:550; color:var(--muted) }
+.lp-ghost:hover:not(:disabled) { background:color-mix(in srgb,var(--line) 70%,transparent); color:var(--ink) }
+.lp-ghost:disabled { opacity:.35 }
+.lp-replay { font-size:22px; padding:6px 12px }
+.lp-replay[hidden] { display:block; visibility:hidden }
+
+.lp-drawer { position:fixed; inset:0 0 0 auto; width:min(440px,92vw); background:var(--surface); box-shadow:-20px 0 60px rgba(20,22,27,.15); padding:24px 28px; overflow:auto; z-index:10; font-size:15px; line-height:1.55 }
+.lp-drawer[hidden] { display:none }
+.lp-drawer-head { display:flex; justify-content:space-between; align-items:center }
+.lp-drawer h2 { margin:0; font-size:20px }
+.lp-drawer h3 { margin:22px 0 6px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.lp-drawer ul { margin:0; padding-left:18px }
+.lp-drawer li { margin:8px 0 }
+.lp-drawer a { color:var(--accent-ink) }
+.lp-drawer p { margin:2px 0 0; color:var(--muted) }
+
+/* Scene building blocks. A scene uses one of them; text inside stays short. */
+.sc-split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(20px,3vw,48px); align-items:center; padding:clamp(20px,3vw,44px) }
+.sc-center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; padding:clamp(20px,3vw,44px) }
+.sc-full { display:flex; padding:clamp(12px,2vw,28px) }
+.sc-full > svg, .sc-visual > svg { width:100%; height:100%; display:block }
+.sc-visual { min-height:0; height:100%; display:flex; align-items:center }
+.sc-say { margin:0; font-size:clamp(24px,2.3vw,34px); line-height:1.22; font-weight:650; letter-spacing:-.015em; text-wrap:balance }
+.sc-sub { margin:14px 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.5; color:var(--muted); text-wrap:pretty }
+/* Deeper explanation: body style, comfortable measure, same place on every screen that has one. */
+.sc-read { margin:16px 0 0; font-size:clamp(16px,1.25vw,18px); line-height:1.65; color:var(--ink); max-width:62ch; text-wrap:pretty }
+.sc-term { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent-ink); font-weight:650 }
+.sc-big { font-size:clamp(56px,7vw,112px); line-height:1; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.sc-label { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.sc-note { font-size:13px; color:var(--faint) }
+.sc-feedback { margin:18px 0 0; padding:16px 18px; border-radius:14px; font-size:18px; line-height:1.5; background:var(--good-soft); color:#075c3f }
+.sc-feedback.wrong { background:var(--bad-soft); color:#9a330a }
+.lp svg text { font-family:var(--font) }
+.sc-only-narrow { display:none!important }
+
+/* Practice: the question and its answer cards form one group in the middle of the screen. */
+.lp[data-kind=pratica] .lp-stage { justify-content:center }
+.lp[data-kind=pratica] .lp-scene { flex:0 1 auto; min-height:260px }
+.lp[data-kind=pratica] .lp-inputs { justify-content:center; margin:6px 0 24px }
+.lp[data-kind=pratica] .lp-inputs .lp-label { display:none }
+.lp[data-kind=pratica] .lp-choice { padding:16px 26px; font-size:19px }
+
+/* kit.js blocks */
+.sc-copy { max-width:44ch }
+.sc-question { max-width:780px }
+.sc-question .sc-say { font-size:clamp(26px,2.4vw,34px) }
+.sc-cards { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; padding:clamp(20px,3vw,44px); align-content:center }
+.sc-card { padding:28px; border-radius:18px; background:var(--bg) }
+.sc-card b { display:block; font-size:44px; margin-bottom:12px }
+.sc-card p { margin:0; font-size:21px; line-height:1.35; font-weight:620 }
+.sc-card span { display:block; margin-top:10px; font-size:16px; color:var(--muted) }
+.mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
+.mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
+.mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
+.mock-app-body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:14px }
+.app-row { display:flex; justify-content:space-between; align-items:center; padding:clamp(14px,1.4vw,20px) 18px; border-radius:14px; background:var(--bg); font-size:inherit }
+.app-row b { font:650 1.2em var(--font); font-variant-numeric:tabular-nums }
+.app-row.on { background:var(--accent-soft); color:var(--accent-ink) }
+.app-hero { padding:6px 4px 10px }
+.app-hero span { display:block; color:var(--muted) }
+.app-hero b { display:block; margin-top:6px; font-size:2.4em; font-weight:720; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.app-btn { padding:14px; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-weight:650 }
+.app-toast { padding:12px 14px; border-radius:12px; background:var(--good-soft); color:#075c3f; font-weight:600 }
+
+/* Realistic mock of a tool. Label it as a simulation inside the scene. */
+/* A mock fills the scene: it is the evidence the screen is about, not a thumbnail. */
+.mock { width:100%; max-width:1040px; border-radius:16px; overflow:hidden; background:#16181d; color:#e8e9ec; box-shadow:0 20px 50px rgba(20,22,27,.25); font:clamp(15px,1.35vw,20px)/1.6 var(--mono); text-align:left }
+.mock-bar { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#202329; font:600 13px var(--font); color:#9aa0aa }
+.mock-bar i { width:12px; height:12px; border-radius:99px; background:#3a3e46 }
+.mock-bar span { margin-left:10px }
+.mock-bar em { margin-left:auto; font-style:normal; font-weight:500; padding:2px 8px; border-radius:6px; background:#2c3038 }
+.mock pre { margin:0; padding:22px 26px; min-height:clamp(220px,38vh,420px); white-space:pre-wrap; font:inherit }
+.mock .p { color:#7c8494 }
+.mock .k { color:#8fb4ff }
+.mock .s { color:#ffd479 }
+.mock .ok { color:#5ee0a5 }
+.mock .warn { color:#ff9f6e }
+.mock .hl { background:rgba(255,212,121,.16); border-radius:4px; box-shadow:0 0 0 3px rgba(255,212,121,.16) }
+.mock .cursor { display:inline-block; width:.6em; height:1.1em; vertical-align:-.15em; background:#e8e9ec }
+
+@media (max-width:760px), (max-height:640px) {
+  .lp { height:auto; min-height:100dvh; grid-template-rows:auto auto auto }
+  .lp-course { display:none }
+  .lp-scene { min-height:340px }
+  .lp-bar { grid-template-columns:auto 1fr auto }
+  .lp-narration { grid-column:1/-1; order:-1 }
+  .lp-keys { display:none }
+  .lp-primary { min-width:0 }
+  .sc-split { grid-template-columns:1fr }
+  .sc-only-wide { display:none!important }
+  .sc-only-narrow { display:block!important }
+  .sc-wide { overflow-x:auto }
+  .sc-wide > svg { width:760px!important; height:auto!important; flex:none }
+  .mock { font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+
+</style>
+<style>
+/* Estilo comum às três aulas: uma escala de texto no SVG (rótulo 24, valor 34) e poucas cores com papel. */
+svg .lb { font-size:24px; font-weight:600; fill:var(--muted) }
+svg .nm { font-size:24px; font-weight:650; fill:var(--ink) }
+svg .vl { font-size:34px; font-weight:740; fill:var(--ink); font-variant-numeric:tabular-nums }
+svg .ac { fill:var(--accent-ink) }
+svg .wm { fill:var(--warm-ink) }
+svg .seal { font-style:italic; font-weight:500 }
+svg .mono { font-family:var(--mono) }
+svg .tab { font-variant-numeric:tabular-nums }
+
+/* Trecho de documento (o texto da contextualização ou do artigo): evidência com aparência própria. */
+.doc { width:min(980px,100%); background:#fffdf8; border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 50px rgba(20,22,27,.12); overflow:hidden; text-align:left }
+.doc-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; border-bottom:1px solid var(--line); font:600 14px var(--font); color:var(--muted) }
+.doc-bar em { font-style:normal; font-size:12px; padding:2px 8px; border-radius:6px; background:var(--bg) }
+.doc-body { padding:22px 30px 26px; font:clamp(16px,1.35vw,20px)/1.65 Georgia,'Times New Roman',serif; color:#2a2a2a }
+.doc-body p { margin:0 0 12px; text-indent:2em }
+.doc-body mark { background:transparent; color:inherit; padding:1px 2px; border-radius:4px }
+.doc-body mark.on { background:var(--warm-soft); box-shadow:0 0 0 2px var(--warm-soft) }
+.doc-body mark.was { background:color-mix(in srgb,var(--accent-soft) 80%,transparent) }
+.doc-body .cite { color:var(--accent-ink) }
+.doc-body .dim { color:#9a9a9a }
+@media (max-width:760px) { .doc-body { padding:16px 16px 18px; font-size:15px } .doc-body p { text-indent:0 } }
+
+/* No celular, a cena acompanha a altura do desenho: diagramas largos não ficam boiando numa caixa alta. */
+@media (max-width:760px) {
+  .lp:not([data-kind=pratica]) .lp-scene { min-height:0 }
+  .sc-full > svg { height:auto }
+}
+
+/* Telas baixas (ex.: notebook com zoom de 125%, ~1536×730): texto mais compacto para caber na cena. */
+@media (min-width:761px) and (max-height:860px) {
+  .lp-top { height:52px }
+  .lp-stage h1 { font-size:clamp(24px,2.3vw,34px) }
+  .lp-scene { margin:12px 0 8px }
+  .sc-split { padding:18px 28px; gap:28px }
+  .sc-say { font-size:clamp(20px,1.9vw,27px) }
+  .sc-read { font-size:15px; line-height:1.55; margin-top:10px }
+  .lp-narration p { font-size:16px }
+  .doc-body { font-size:15px; line-height:1.5; padding:14px 22px 16px }
+  .doc-bar { padding:8px 18px }
+}
+/* Rede de segurança: se ainda faltar altura, a coluna de texto rola em vez de cortar o fim. */
+@media (min-width:761px) {
+  .sc-split { height:100%; min-height:0 }
+  .sc-copy { max-height:100%; overflow-y:auto; scrollbar-width:thin }
+}
+
+</style>
+<style>
+/* Aula 3: solo e espectro. Oliva = amostras, espectros e o que o modelo usa; âmbar = o que acontece agora. */
+:root { --accent:#557a24; --accent-soft:#edf3e2; --accent-ink:#3d5a17; --warm:#f08c00; --warm-soft:#fff1d6; --warm-ink:#a35f00 }
+</style></head><body><div id="lesson"></div>
+<script>
+/* Pure motion helpers. No clocks, timers, DOM reads or hidden random state. */
+(function (global) {
+  'use strict';
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const linear = x => clamp(x);
+  const easeInOutCubic = x => (x = clamp(x)) < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const easeOutCubic = x => 1 - (1 - clamp(x)) ** 3;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function segment(t, start, end, easing = linear) {
+    if (end <= start) return t >= end ? 1 : 0;
+    return easing(clamp((t - start) / (end - start)));
+  }
+  function cubic(a, b, c, d, p) {
+    const u = 1 - clamp(p); p = clamp(p);
+    return {
+      x: u ** 3 * a.x + 3 * u ** 2 * p * b.x + 3 * u * p ** 2 * c.x + p ** 3 * d.x,
+      y: u ** 3 * a.y + 3 * u ** 2 * p * b.y + 3 * u * p ** 2 * c.y + p ** 3 * d.y
+    };
+  }
+  function contain(source, destination) {
+    if (source.w <= 0 || source.h <= 0) throw new Error('Source must have positive dimensions');
+    const scale = Math.min(destination.w / source.w, destination.h / source.h);
+    return {
+      scale,
+      x: destination.x + (destination.w - source.w * scale) / 2 - source.x * scale,
+      y: destination.y + (destination.h - source.h * scale) / 2 - source.y * scale
+    };
+  }
+  function seeded(seed, index) {
+    let x = ((seed | 0) ^ Math.imul((index | 0) + 1, 0x9e3779b1)) >>> 0;
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b) >>> 0;
+    x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35) >>> 0;
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+  const easeOutQuint = x => 1 - (1 - clamp(x)) ** 5;
+  const easeInOutQuart = x => (x = clamp(x)) < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+  // Damped spring from 0 to 1, evaluated analytically so any seek gives the same frame.
+  // Overshoot stays small (~4%): use for emphasis only, never for quantities with limits.
+  function spring(x, { damping = .72, frequency = 2.2 } = {}) {
+    x = clamp(x); if (x >= 1) return 1;
+    const w = 2 * Math.PI * frequency, d = Math.sqrt(1 - damping ** 2);
+    return 1 - Math.exp(-damping * w * x) * (Math.cos(w * d * x) + damping / d * Math.sin(w * d * x));
+  }
+  // Text and objects enter by fading and rising a few pixels; nothing slides across the screen.
+  function enter(t, start, length = .55, rise = 14) {
+    const p = easeOutCubic(segment(t, start, start + length));
+    return { opacity: p, y: (1 - p) * rise, p, style: `opacity:${p.toFixed(3)};transform:translateY(${((1 - p) * rise).toFixed(2)}px)` };
+  }
+  // i-th item of a group: start + i * gap.
+  const stagger = (t, i, start, gap = .08, length = .5, easing = easeOutCubic) => segment(t, start + i * gap, start + i * gap + length, easing);
+  // 0 → 1 → 0 bump, e.g. a highlight that pulses once when something arrives.
+  const pulse = (t, at, length = .6) => Math.sin(Math.PI * segment(t, at, at + length));
+  // Interpolated SVG viewBox: a camera that frames the part being explained.
+  function camera(a, b, p) { return [a.x, a.y, a.w, a.h].map((v, i) => lerp(v, [b.x, b.y, b.w, b.h][i], p).toFixed(2)).join(' '); }
+  // Characters typed at a constant rate; the frame depends only on t.
+  const typed = (text, t, start, cps = 28) => text.slice(0, Math.max(0, Math.floor((t - start) * cps)));
+  function escape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function number(value, { locale = 'pt-BR', digits = 1 } = {}) {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  }
+  global.LessonMotion = Object.freeze({ clamp, linear, easeInOutCubic, easeOutCubic, easeOutQuint, easeInOutQuart, spring, enter, stagger, pulse, camera, typed, lerp, segment, cubic, contain, seeded, escape, number });
+})(window);
+
+</script><script>
+/* Scene kit: building blocks for the screen kinds of a guided lesson.
+   Every function is pure: same state and time → same markup. Requires motion.js. */
+(function (global) {
+  'use strict';
+  const M = global.LessonMotion, esc = M.escape;
+  const op = v => `opacity="${M.clamp(v).toFixed(3)}"`;
+  // SVG attributes for an element entering with fade + small rise (see M.enter).
+  const rise = e => `opacity="${e.opacity.toFixed(3)}" transform="translate(0 ${e.y.toFixed(2)})"`;
+
+  // Full-width drawing. Size w×h to the content itself, with no empty margins: the drawing then
+  // fills the scene on desktop and stays readable when it shrinks to a phone width.
+  // `view` lets a camera frame part of the drawing; mark it so the checker knows clipping is
+  // intended and only data-qa-focal must stay in frame. `scroll` is a last resort for drawings
+  // that cannot be recomposed: a phone then pans a 760 px wide copy.
+  // `narrow: { body, w, h }` is a recomposed version (e.g. stacked vertically) shown only on phones;
+  // render both from the same state: CSS picks one, so render stays independent of the viewport.
+  function diagram(body, { w = 1200, h = 560, view, camera = false, scroll = false, defs = '', narrow = null } = {}) {
+    const one = (b, box, cls) => `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="xMidYMid meet" role="img" ${camera ? 'data-qa-camera="câmera segue o foco"' : ''}>${defs}${b}</svg>`;
+    const wide = one(body, view || `0 0 ${w} ${h}`, narrow ? 'sc-only-wide' : '');
+    const tall = narrow ? one(narrow.body, narrow.view || `0 0 ${narrow.w} ${narrow.h}`, 'sc-only-narrow') : '';
+    return `<div class="sc-full ${scroll ? 'sc-wide" data-qa-scroll="diagrama rola no celular' : ''}">${wide}${tall}</div>`;
+  }
+  // Copy on the left, visual on the right: the screen's single text region. `say` is the idea in one sentence;
+  // `sub` a short complement; `read` an optional deeper explanation (up to ~5 lines) in the body style.
+  function split({ say, sub = '', read = '', visual, kicker = '' }) {
+    return `<div class="sc-split"><div class="sc-copy">${kicker ? `<p class="sc-label">${kicker}</p>` : ''}<p class="sc-say" data-qa-text="say">${say}</p>${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}${read ? `<p class="sc-read" data-qa-text="read">${read}</p>` : ''}</div><div class="sc-visual">${visual}</div></div>`;
+  }
+  // One big statement or number in the middle of the screen.
+  function hero({ big = '', say = '', sub = '', style = '' }) {
+    return `<div class="sc-center" style="${style}">${big ? `<p class="sc-big" data-qa-text="big">${big}</p>` : ''}${say ? `<p class="sc-say" data-qa-text="say">${say}</p>` : ''}${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}</div>`;
+  }
+
+  // Terminal mock. `script[k]` holds the lines shown during step k: earlier steps appear complete,
+  // later steps are absent. A line is typed ({type:true,text,at,cps}) or shown ({text,at,cls,hl}).
+  // A highlight (hl) belongs to its own step only, so one thing is lit at a time; `keep: true` keeps it.
+  function terminal(state, time, script, { title = 'terminal', prompt = '$ ', badge = 'simulação' } = {}) {
+    let out = '';
+    script.forEach((lines, k) => {
+      if (k > state.step) return;
+      const t = k < state.step ? 1e9 : time;
+      for (const line of lines) {
+        if (t < line.at) continue;
+        if (line.type) {
+          const typed = M.typed(line.text, t, line.at, line.cps || 30), typing = typed.length < line.text.length;
+          out += `<span class="p">${esc(line.prompt ?? prompt)}</span><span class="k">${esc(typed)}</span>${typing ? '<span class="cursor"></span>' : ''}\n`;
+        } else {
+          const e = M.enter(t, line.at, .35, 6), hl = line.hl !== undefined && t >= line.hl && (k === state.step || line.keep);
+          out += `<span class="${line.cls || ''} ${hl ? 'hl' : ''}" style="${e.style};display:inline-block">${esc(line.text)}</span>\n`;
+        }
+      }
+    });
+    return `<div class="sc-center"><div class="mock" data-qa-text="terminal"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre>${out}</pre></div></div>`;
+  }
+  // App/screen mock: a device-like card with a title bar. `body` is HTML built from .app-* classes.
+  function app({ title, body, badge = 'simulação', note = '' }) {
+    return `<div class="sc-center"><div class="mock-app" data-qa-text="app"><div class="mock-app-bar"><b>${esc(title)}</b><em>${esc(badge)}</em></div><div class="mock-app-body">${body}</div></div>${note ? `<p class="sc-note">${esc(note)}</p>` : ''}</div>`;
+  }
+
+  // Practice screen with choice cards. Continuar stays disabled until an answer exists;
+  // the second step ("Conferir") reveals feedback specific to the chosen answer.
+  function quiz({ id, kicker = '', title, question, hint = '', options, correct, feedback, sources, lang = 'pt-BR' }) {
+    const T = { 'pt-BR': ['Escolha uma resposta', 'Conferir', 'Escolha uma resposta abaixo.', 'Boa. Agora confira.', 'Isso. Siga quando quiser.', 'Leia a explicação: ela mostra o que muda o resultado.', 'Resposta'], en: ['Choose an answer', 'Check', 'Choose an answer below.', 'Good. Now check it.', 'Right. Continue when ready.', 'Read the explanation: it shows what changes the result.', 'Answer'], es: ['Elige una respuesta', 'Comprobar', 'Elige una respuesta abajo.', 'Bien. Ahora compruébalo.', 'Correcto. Sigue cuando quieras.', 'Lee la explicación: muestra qué cambia el resultado.', 'Respuesta'] }[lang] || [];
+    for (const o of options) if (!feedback[o.value]) throw new Error(`Quiz ${id}: feedback missing for ${o.value}`);
+    return {
+      // The default (no answer) cannot reach the feedback step, so it is not a capture scenario.
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { a: '' }, auditDefault: false,
+      controls: [{ key: 'a', type: 'choice', label: T[6], options }],
+      auditCases: [{ id: 'certa', inputs: { a: correct } }, { id: 'errada', inputs: { a: options.find(o => o.value !== correct).value } }],
+      ready: s => s.step > 0 || s.inputs.a !== '', waitLabel: T[0],
+      steps: [{ id: 'pergunta', label: '', duration: .6 }, { id: 'resposta', label: '', duration: .6, cta: T[1] }],
+      render({ state, time }) {
+        const a = state.inputs.a, e = M.enter(state.step === 0 ? time : 9, 0, .5), f = M.enter(state.step === 1 ? time : 0, .05, .5);
+        // The longest feedback is laid out invisibly before the answer, so nothing moves when it appears.
+        const longest = Object.values(feedback).reduce((x, y) => y.length > x.length ? y : x, '');
+        const fb = state.step === 1 && a ? `<p class="sc-feedback ${a === correct ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(feedback[a])}</p>` : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(longest)}</p>`;
+        return { html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(question)}</p>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`, caption: state.step === 0 || !a ? (a ? T[3] : T[2]) : a === correct ? T[4] : T[5] };
+      }
+    };
+  }
+  // Summary cards: [{icon, text, sub}], entering one after another.
+  function cards(items, time) {
+    return `<div class="sc-cards">${items.map((c, n) => `<div class="sc-card" style="${M.enter(time, .1 + n * .18, .55).style}" data-qa-text="card${n}"><b aria-hidden="true">${c.icon || ''}</b><p>${c.text}</p>${c.sub ? `<span>${c.sub}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards });
+})(window);
+
+</script><script>
+/* Guided lesson player. Inline with pack.mjs for a self-contained lesson.
+   The learner sees one primary action (Continuar) and one narration line; the
+   capture tools drive the same state through seek/nextStep/play. */
+(function (global) {
+  'use strict';
+  const clone = value => structuredClone(value);
+  const UI = {
+    'pt-BR': { next: 'Continuar', finish: 'Fim da aula', back: 'Voltar', replay: 'Rever animação', sources: 'Fontes', close: 'Fechar', answer: 'Escolha uma resposta', index: 'Progresso da aula', slide: 'Tela', keys: 'ou use → e ←', failed: 'Não foi possível preparar a aula', none: 'Esta tela não depende de fonte externa.' },
+    en: { next: 'Continue', finish: 'End of lesson', back: 'Back', replay: 'Replay animation', sources: 'Sources', close: 'Close', answer: 'Choose an answer', index: 'Lesson progress', slide: 'Screen', keys: 'or use → and ←', failed: 'The lesson could not be prepared', none: 'This screen does not rely on an external source.' },
+    es: { next: 'Continuar', finish: 'Fin de la clase', back: 'Volver', replay: 'Repetir animación', sources: 'Fuentes', close: 'Cerrar', answer: 'Elige una respuesta', index: 'Progreso de la clase', slide: 'Pantalla', keys: 'o usa → y ←', failed: 'No se pudo preparar la clase', none: 'Esta pantalla no depende de una fuente externa.' }
+  };
+  function create({ root, title, slides, sources = [], lang = 'pt-BR', resources = [] }) {
+    root = typeof root === 'string' ? document.querySelector(root) : root;
+    if (!root || !slides?.length) throw new Error('A mount element and slides are required');
+    const t = UI[lang] || UI['pt-BR'];
+    const ids = new Set();
+    slides.forEach(slide => {
+      if (!slide.id || ids.has(slide.id)) throw new Error('Slide IDs must be unique');
+      ids.add(slide.id);
+      if (typeof slide.render !== 'function' || !slide.steps?.length) throw new Error(`Invalid scene ${slide.id}`);
+      const steps = new Set();
+      slide.steps.forEach(step => {
+        if (!step.id || steps.has(step.id) || !Number.isFinite(step.duration) || step.duration < 0) throw new Error(`Invalid step in ${slide.id}`);
+        steps.add(step.id);
+      });
+      for (const id of slide.sources || []) if (!sources.some(s => s.id === id)) throw new Error(`Unknown source ${id} in ${slide.id}`);
+    });
+    const esc = global.LessonMotion.escape;
+    const $ = role => root.querySelector(`[data-player="${role}"]`);
+    let state = { slide: 0, step: 0, time: 0, inputs: {} };
+    let playing = false, sequence = false, clock = 0, raf = 0, renderedSlide = -1;
+    const drafts = new Map();
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    root.innerHTML = `<div class="lp" data-kind="">
+<header class="lp-top"><p class="lp-course">${esc(title)}</p><nav class="lp-progress" data-player="index" aria-label="${t.index}"></nav><button class="lp-ghost" data-command="sources" aria-expanded="false">${t.sources}</button></header>
+<main class="lp-stage"><div class="lp-head"><p class="lp-kicker" data-player="chapter"></p><h1 data-player="title" data-qa-text="lesson-title"></h1></div>
+<section class="lp-scene" data-player="scene" data-qa-boundary="scene" aria-live="off"></section>
+<section class="lp-inputs" data-player="inputs"></section></main>
+<footer class="lp-bar"><button class="lp-ghost lp-back" data-command="back">← ${t.back}</button>
+<div class="lp-narration"><p data-player="caption" aria-live="polite"></p><div class="lp-dots" data-player="steps" aria-hidden="true"></div></div>
+<button class="lp-ghost lp-replay" data-command="replay" aria-label="${t.replay}" title="${t.replay}">↺</button>
+<div class="lp-go"><button class="lp-primary" data-command="continue" data-player="continue"></button><span class="lp-keys">${t.keys}</span></div></footer>
+<aside class="lp-drawer" data-player="drawer" hidden><div class="lp-drawer-head"><h2>${t.sources}</h2><button class="lp-ghost" data-command="sources">${t.close}</button></div><div data-player="sources"></div></aside></div>`;
+    $('index').innerHTML = slides.map((s, i) => `<button data-slide="${i}" aria-label="${t.slide} ${i + 1}: ${esc(s.title)}"><span></span></button>`).join('');
+    function defaults(i) { return clone(slides[i].initialInputs || {}); }
+    function normalize(i, inputs) {
+      const result = { ...defaults(i), ...clone(inputs) };
+      for (const control of slides[i].controls || []) {
+        const key = control.key;
+        if (control.type === 'range' || control.type === 'number') {
+          const value = Number(result[key]);
+          if (!Number.isFinite(value)) throw new Error(`Invalid numeric input ${key}`);
+          result[key] = Math.max(control.min, Math.min(control.max, value));
+        }
+        if (control.options && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
+      }
+      return result;
+    }
+    function getState() { return clone(state); }
+    function duration() { return slides[state.slide].steps[state.step].duration; }
+    const lastStep = () => state.step === slides[state.slide].steps.length - 1;
+    const lastSlide = () => state.slide === slides.length - 1;
+    // A practice step may hold the learner until an answer exists: slide.ready(state) === false.
+    const blocked = () => !playing && slides[state.slide].ready?.(getState()) === false;
+    function pause() {
+      playing = false; cancelAnimationFrame(raf);
+      $('caption')?.setAttribute('aria-live', 'polite');
+      if ($('continue')) updateBar();
+    }
+    function updateBar() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const go = $('continue'), wait = blocked();
+      go.disabled = wait || (!playing && lastStep() && lastSlide());
+      const following = lastStep() ? null : slide.steps[state.step + 1];
+      go.textContent = wait ? (slide.waitLabel || t.answer) : !playing && !following && lastSlide() ? t.finish : `${(!playing && following?.cta) || t.next} →`;
+      root.querySelector('[data-command="back"]').disabled = state.slide === 0 && state.step === 0;
+      root.querySelector('[data-command="replay"]').hidden = !(step.duration > 0);
+    }
+    function render() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const context = { state: getState(), slide, step, time: state.time, progress: step.duration ? Math.min(1, state.time / step.duration) : 1, motion: global.LessonMotion };
+      const output = slide.render(context);
+      // Rebuilding the scene would reset a scrollable diagram to 0 on every frame; keep the learner's position.
+      const scrolled = renderedSlide === state.slide ? [...$('scene').querySelectorAll('[data-qa-scroll]')].map(e => [e.scrollLeft, e.scrollTop]) : [];
+      $('scene').innerHTML = typeof output === 'string' ? output : output.html;
+      $('scene').querySelectorAll('[data-qa-scroll]').forEach((e, i) => { if (scrolled[i]) [e.scrollLeft, e.scrollTop] = scrolled[i]; });
+      renderedSlide = state.slide;
+      const caption = typeof output === 'string' ? step.label : output.caption ?? step.label;
+      // Do not announce animated numeric changes dozens of times per second.
+      if ($('caption').textContent !== caption) $('caption').textContent = caption;
+      $('steps').innerHTML = slide.steps.length > 1 ? slide.steps.map((_, i) => `<i class="${i < state.step ? 'done' : i === state.step ? 'now' : ''}"></i>`).join('') : '';
+      root.querySelectorAll('[data-output]').forEach(o => { const c = (slide.controls || []).find(c => c.key === o.dataset.output); o.textContent = c.format ? c.format(state.inputs[c.key]) : `${state.inputs[c.key]}${c.unit || ''}`; });
+      root.querySelectorAll('[data-choice]').forEach(b => b.setAttribute('aria-pressed', String(String(state.inputs[b.dataset.choice]) === b.dataset.value)));
+      updateBar();
+    }
+    function mountInputs() {
+      const controls = slides[state.slide].controls || [];
+      $('inputs').hidden = !controls.length;
+      $('inputs').innerHTML = controls.map(c => {
+        const id = `input-${state.slide}-${c.key}`, value = state.inputs[c.key];
+        if (c.type === 'choice') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)}</span>${c.options.map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
+        if (c.type === 'select') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><select id="${id}" data-input="${esc(c.key)}">${c.options.map(o => `<option value="${esc(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+        if (c.type === 'textarea') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><textarea id="${id}" data-input="${esc(c.key)}">${esc(value)}</textarea>`;
+        const output = c.type === 'range' ? `<output for="${id}" class="lp-value" data-output="${esc(c.key)}"></output>` : '';
+        return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" data-input="${esc(c.key)}" type="${c.type === 'range' ? 'range' : 'number'}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${esc(value)}">${output}`;
+      }).join('');
+    }
+    function mountSources() {
+      const own = slides[state.slide].sources || [];
+      const item = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`;
+      $('sources').innerHTML = `<h3>${esc(slides[state.slide].title)}</h3>${own.length ? `<ul>${sources.filter(s => own.includes(s.id)).map(item).join('')}</ul>` : `<p>${t.none}</p>`}${sources.length ? `<h3>${t.sources}</h3><ul>${sources.map(item).join('')}</ul>` : ''}`;
+    }
+    function mountSlide() {
+      const slide = slides[state.slide];
+      root.querySelector('.lp').dataset.kind = slide.kind || '';
+      root.querySelector('.lp').dataset.layout = slide.layout || 'stage';
+      $('title').textContent = slide.title;
+      $('chapter').textContent = slide.kicker || slide.chapter || '';
+      $('index').querySelectorAll('button').forEach((b, i) => { b.className = i < state.slide ? 'done' : ''; i === state.slide ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      mountInputs(); mountSources();
+    }
+    function seek(query = {}) {
+      pause();
+      const i = query.slide ?? 0;
+      if (!Number.isInteger(i) || i < 0 || i >= slides.length) throw new Error('Slide index out of range');
+      const k = query.step ?? 0;
+      if (!Number.isInteger(k) || k < 0 || k >= slides[i].steps.length) throw new Error('Step index out of range');
+      const time = query.time ?? slides[i].steps[k].duration;
+      if (!Number.isFinite(time) || time < 0) throw new Error('Invalid local time');
+      state = { slide: i, step: k, time: Math.min(time, slides[i].steps[k].duration), inputs: normalize(i, query.inputs || {}) };
+      mountSlide(); render();
+      return getState();
+    }
+    function updateInputs(patch) {
+      pause(); state.inputs = normalize(state.slide, { ...state.inputs, ...patch });
+      render(); return getState();
+    }
+    function tick(now) {
+      if (!playing) return;
+      state.time = Math.min(duration(), (now - clock) / 1000);
+      render();
+      if (state.time >= duration()) {
+        if (sequence && !lastStep()) { state.step++; state.time = 0; clock = now; }
+        else { pause(); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(wholeScene) {
+      sequence = wholeScene;
+      if (media.matches || duration() === 0) { state.time = duration(); pause(); render(); return; }
+      playing = true; $('caption').setAttribute('aria-live', 'off');
+      clock = performance.now() - state.time * 1000;
+      raf = requestAnimationFrame(tick);
+    }
+    function nextStep({ animate = true } = {}) {
+      pause();
+      if (lastStep()) return getState();
+      state.step++; state.time = animate && !media.matches ? 0 : duration();
+      render();
+      if (animate && !media.matches) start(false);
+      return getState();
+    }
+    function previousStep() { pause(); state.step = Math.max(0, state.step - 1); state.time = duration(); render(); return getState(); }
+    function reset() { pause(); state.step = 0; state.time = 0; render(); start(false); return getState(); }
+    function play() {
+      pause();
+      if (state.time >= duration()) {
+        if (lastStep()) { state.step = 0; state.time = 0; }
+        else { state.step++; state.time = 0; }
+      }
+      start(true);
+    }
+    function replay() { pause(); state.time = 0; render(); start(false); }
+    function goToSlide(i, { atEnd = false } = {}) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      drafts.set(state.slide, state.inputs);
+      const step = atEnd ? slides[i].steps.length - 1 : 0;
+      seek({ slide: i, step, time: atEnd ? undefined : 0, inputs: drafts.get(i) || {} });
+      if (!atEnd) start(false); // entering a screen plays its first step, then waits
+    }
+    // The single forward action: finish a running step, else advance a step, else the next screen.
+    function proceed() {
+      if (playing) { pause(); state.time = duration(); render(); return getState(); }
+      if (blocked()) return getState();
+      if (!lastStep()) return nextStep();
+      if (!lastSlide()) goToSlide(state.slide + 1);
+      return getState();
+    }
+    function back() {
+      if (playing || state.step > 0) return previousStep();
+      if (state.slide > 0) goToSlide(state.slide - 1, { atEnd: true });
+      return getState();
+    }
+    function toggleSources(force) {
+      const drawer = $('drawer'), open = force ?? drawer.hidden;
+      drawer.hidden = !open;
+      root.querySelectorAll('[data-command="sources"]')[0].setAttribute('aria-expanded', String(open));
+    }
+    const commands = { continue: proceed, back, replay, sources: () => toggleSources(), nextStep, previousStep, reset, play, pause, previousSlide: () => goToSlide(state.slide - 1), nextSlide: () => goToSlide(state.slide + 1) };
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button) || button.disabled) return;
+      if (button.dataset.slide !== undefined) goToSlide(Number(button.dataset.slide));
+      else if (button.dataset.choice) updateInputs({ [button.dataset.choice]: button.dataset.value });
+      else if (commands[button.dataset.command]) commands[button.dataset.command]();
+    });
+    root.addEventListener('input', event => {
+      const key = event.target.dataset.input;
+      if (key) updateInputs({ [key]: event.target.type === 'range' || event.target.type === 'number' ? Number(event.target.value) : event.target.value });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      const action = { ArrowRight: proceed, ArrowLeft: back, PageDown: proceed, PageUp: back }[event.key];
+      if (action) { event.preventDefault(); action(); }
+      if (event.code === 'Space' && !event.target.closest('button,a,summary')) { event.preventDefault(); proceed(); }
+    });
+    const api = {
+      ready: false, seek, getState, updateInputs, nextStep, previousStep, reset, play, pause, replay, proceed, back,
+      get playing() { return playing; },
+      getManifest: () => ({ title, lang, sources: clone(sources), slides: slides.map(s => ({ id: s.id, kind: s.kind || '', kicker: s.kicker || s.chapter || '', title: s.title, sources: clone(s.sources || []), auditDefault: s.auditDefault !== false, steps: s.steps.map(step => ({ ...step })), initialInputs: clone(s.initialInputs || {}), auditCases: clone(s.auditCases || []) })) }),
+      getCaptureRoot: () => $('scene')
+    };
+    api.readyPromise = Promise.all([
+      document.fonts.ready,
+      ...resources.map(src => new Promise((resolve, reject) => { const image = new Image(); image.onload = resolve; image.onerror = () => reject(new Error(`Asset failed: ${src.slice(0, 100)}`)); image.src = src; }))
+    ]).then(() => { seek({ slide: 0, step: 0, time: 0 }); start(false); api.ready = true; return api; }).catch(error => { api.error = error.message; $('scene').textContent = `${t.failed}: ${error.message}`; throw error; });
+    return api;
+  }
+  global.LessonPlayer = Object.freeze({ create });
+})(window);
+
+</script><script>
+/* Peças comuns às três aulas. Tudo puro: mesmo estado e tempo → mesma marcação. Requer motion.js e kit.js. */
+(function (g) {
+  'use strict';
+  const M = g.LessonMotion, K = g.LessonKit, esc = M.escape;
+
+  // Tempo local do passo k: 99 se já passou, −1 se ainda não chegou.
+  const at = (s, t, k) => s.step > k ? 99 : s.step === k ? t : -1;
+  // Entrada (fade + subida) de algo que aparece no passo k, a partir do instante `start` desse passo.
+  const inK = (s, t, k, start = .1, len = .55, rise = 12) => M.enter(at(s, t, k), start, len, rise);
+  // Progresso 0→1 de um movimento do passo k.
+  const pK = (s, t, k, a = .1, b = 1, e = M.easeInOutCubic) => s.step > k ? 1 : s.step < k ? 0 : M.segment(t, a, b, e);
+
+  const fx = (v, d = 1) => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const int = v => Math.round(v).toLocaleString('pt-BR');
+
+  // Texto SVG com uma das classes da escala (lb rótulo, nm nome, vl valor).
+  function T(x, y, str, cls = 'lb', o = {}) {
+    const op = o.op === undefined ? '' : ` opacity="${M.clamp(o.op).toFixed(3)}"`;
+    return `<text class="${cls}" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${o.a || 'middle'}"${op}${o.qa ? ` data-qa-text="${o.qa}"` : ''}${o.extra ? ' ' + o.extra : ''}>${str}</text>`;
+  }
+  // Texto em várias linhas (tspans), mesma classe; dy em unidades do viewBox.
+  function TL(x, y, lines, cls = 'lb', o = {}) {
+    const dy = o.dy || 30;
+    return `<text class="${cls}" x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${o.a || 'middle'}"${o.op === undefined ? '' : ` opacity="${M.clamp(o.op).toFixed(3)}"`}${o.qa ? ` data-qa-text="${o.qa}"` : ''}>${lines.map((l, i) => `<tspan x="${(+x).toFixed(1)}" dy="${i ? dy : 0}">${l}</tspan>`).join('')}</text>`;
+  }
+  const G = (e, body) => `<g ${K.rise(e)}>${body}</g>`;
+  const R = (x, y, w, h, fill, o = {}) => `<rect x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="${o.rx ?? 10}" fill="${fill}"${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 2}"` : ''}${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op !== undefined ? ` opacity="${M.clamp(o.op).toFixed(3)}"` : ''}/>`;
+  const L = (x1, y1, x2, y2, stroke = 'var(--line)', w = 3, o = {}) => `<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op !== undefined ? ` opacity="${M.clamp(o.op).toFixed(3)}"` : ''}${o.marker ? ` marker-end="url(#${o.marker})"` : ''}/>`;
+  const C = (x, y, r, fill, o = {}) => `<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${(+r).toFixed(1)}" fill="${fill}"${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 2}"` : ''}${o.op !== undefined ? ` opacity="${M.clamp(o.op).toFixed(3)}"` : ''}/>`;
+  const path = (pts, stroke, w = 3, o = {}) => `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')}" fill="${o.fill || 'none'}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op !== undefined ? ` opacity="${M.clamp(o.op).toFixed(3)}"` : ''}/>`;
+  // Seta com ponta desenhada (sem marker, para a cor seguir o traço).
+  function arrow(x1, y1, x2, y2, stroke = 'var(--muted)', w = 3, p = 1, o = {}) {
+    const x = M.lerp(x1, x2, p), y = M.lerp(y1, y2, p), a = Math.atan2(y2 - y1, x2 - x1), h = o.head || 12;
+    if (p <= .001) return '';
+    const head = `M${(x - h * Math.cos(a - .45)).toFixed(1)} ${(y - h * Math.sin(a - .45)).toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)} L${(x - h * Math.cos(a + .45)).toFixed(1)} ${(y - h * Math.sin(a + .45)).toFixed(1)}`;
+    return `<g${o.op !== undefined ? ` opacity="${M.clamp(o.op).toFixed(3)}"` : ''}><path d="M${x1} ${y1} L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${stroke}" stroke-width="${w}" fill="none" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/><path d="${head}" stroke="${stroke}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }
+  const svg = (body, w, h, extra = '') => `<svg viewBox="0 0 ${w} ${h}" role="img" ${extra}>${body}</svg>`;
+  // Selo de honestidade, no tamanho de rótulo para não criar um degrau tipográfico novo.
+  const seal = (x, y, txt = 'valores ilustrativos', a = 'end') => T(x, y, txt, 'lb seal', { a, qa: 'selo' });
+
+  // Montador de tela: frases por passo, durações e render que devolve só o HTML.
+  function S(def) {
+    const { id, kind, kicker, title, caps, dur = [], sources = [], render, ...rest } = def;
+    return {
+      id, kind, kicker, title, sources,
+      steps: caps.map((c, i) => ({ id: 'p' + (i + 1), label: '', duration: dur[i] ?? 1.2 })),
+      render(a) { const out = render(a); return typeof out === 'string' ? { html: out, caption: caps[a.state.step] } : { caption: caps[a.state.step], ...out }; },
+      ...rest
+    };
+  }
+  const quiz = def => K.quiz({ lang: 'pt-BR', kicker: 'Sua vez', ...def });
+
+  // Trecho de documento com frases destacadas por passo. parts: [texto | {t, k}] (k = passo que acende o trecho).
+  function doc(state, title, badge, paragraphs) {
+    const body = paragraphs.map(par => `<p>${par.map(x => {
+      if (typeof x === 'string') return x;
+      const cls = x.k === state.step ? 'on' : x.k < state.step ? 'was' : '';
+      return `<mark class="${cls}">${x.t}</mark>`;
+    }).join('')}</p>`).join('');
+    return `<div class="sc-center"><div class="doc" data-qa-mock="trecho" data-qa-text="doc"><div class="doc-bar"><span>${esc(title)}</span><em>${esc(badge)}</em></div><div class="doc-body">${body}</div></div></div>`;
+  }
+
+  // Barras horizontais com valor; `p` cresce as barras (0→1); `hl` destaca uma barra.
+  function hbars(items, { x = 0, y = 0, w = 400, bh = 40, gap = 18, max = 1, p = 1, labelW = 180, d = 3, hl = -1, unit = '' } = {}) {
+    return items.map((it, i) => {
+      const yy = y + i * (bh + gap), ww = w * it.v / max * p, on = i === hl || it.hl;
+      return T(x + labelW - 14, yy + bh / 2 + 8, it.name, on ? 'nm' : 'lb', { a: 'end', qa: 'bar-' + i }) +
+        R(x + labelW, yy, w, bh, 'var(--bg)', { rx: 8 }) + R(x + labelW, yy, ww, bh, on ? 'var(--warm)' : it.color || 'var(--accent)', { rx: 8 }) +
+        T(x + labelW + ww + 12, yy + bh / 2 + 9, fx(it.v, d) + unit, 'nm tab', { a: 'start', op: p > .05 ? 1 : 0 });
+    }).join('');
+  }
+
+  g.Aula = Object.freeze({ M, K, esc, at, inK, pK, fx, int, T, TL, G, R, L, C, path, arrow, svg, seal, S, quiz, doc, hbars });
+})(window);
+
+</script>
+<script>
+/* Aula 3 — Barkov et al. (2026): modelos fundacionais tabulares em espectroscopia de solos. Caso único: a argila, do campo à biblioteca. */
+(function () {
+'use strict';
+const { M, K, esc, at, inK, pK, fx, int, T, TL, G, R, L, C, path, arrow, svg, seal, S, quiz, doc, hbars } = Aula;
+const SRC = ['barkov'];
+const strip = x => x.replace(/data-qa-text="[^"]*"/g, '');
+
+// ---------- Espectros de solo sintéticos (forma típica; ilustrativos) ----------
+const visnir = l => .08 + .32 * (1 - Math.exp(-(l - 350) / 600)) - .05 * Math.exp(-(((l - 1415) / 30) ** 2)) - .09 * Math.exp(-(((l - 1915) / 40) ** 2)) - .05 * Math.exp(-(((l - 2205) / 22) ** 2)) - .03 * Math.exp(-(((l - 2340) / 25) ** 2));
+const mir = k => .25 + .9 * Math.exp(-(((k - 1050) / 90) ** 2)) + .45 * Math.exp(-(((k - 3620) / 40) ** 2)) + .35 * Math.exp(-(((k - 2930) / 50) ** 2)) + .3 * Math.exp(-(((k - 1630) / 60) ** 2)) + .25 * Math.exp(-(((k - 800) / 30) ** 2)) + .15 * (k - 600) / 3400;
+function plot(f, a, b, box, lo, hi, n = 160, p = 1, stroke = 'var(--accent)') {
+  const pts = []; for (let i = 0; i <= n * p; i++) { const x = M.lerp(a, b, i / n); pts.push([box.x + i / n * box.w, box.y + box.h - (f(x) - lo) / (hi - lo) * box.h]); }
+  return pts.length > 1 ? path(pts, stroke, 4) : '';
+}
+// Nuvem 2D com gradiente de argila (cor) e eixos PCA × PLS ilustrativos.
+const CLOUD = Array.from({ length: 36 }, (_, i) => { const u = M.seeded(61, i) * 2 - 1, v = M.seeded(62, i) * 2 - 1; return { x: 280 + 210 * u, y: 200 + 60 * v + 40 * u * .2, c: (v * .8 + u * .25 + 1) / 2 }; });
+const cloud = (state, time, k) => CLOUD.map((p, i) => C(p.x, p.y, 10, 'var(--accent)', { op: (.15 + .8 * M.clamp(p.c)) * M.segment(at(state, time, k), .05 + i * .02, .25 + i * .02) })).join('');
+
+// ---------- Números do artigo ----------
+const FIELD_PAIR = [['PLS Cubist', 30, 4.3], ['PLSR', 32, 6.2], ['CNN comitê', 35, 11]];
+const OSSL_PAIR = [['PLS Cubist', 44, 14], ['CNN comitê', 45, 21], ['PLSR', 46, 49]];
+
+// ---------- 1 · Gancho ----------
+const t01 = S({
+  id: 'gancho', kind: 'abertura', kicker: 'Aula 3 · Barkov et al., 2026', title: 'O mesmo modelo serve para um campo e para o mundo?', sources: SRC,
+  caps: ['Num talhão, coletam-se dezenas a centenas de amostras de solo para mapear argila, carbono e pH.',
+    'Numa biblioteca global, são dezenas de milhares. Um modelo que nasceu para bases pequenas aguenta as duas escalas?'],
+  dur: [1.4, 1.8],
+  render({ state, time }) {
+    let s = R(0, 20, 300, 300, 'var(--bg)', { rx: 18 });
+    for (let i = 0; i < 49; i++) s += C(40 + (i % 7) * 37, 60 + Math.floor(i / 7) * 37, 8, 'var(--accent)', { op: M.segment(at(state, time, 0), .1 + i * .015, .3 + i * .015) });
+    s += T(150, 360, 'campo', 'nm', { qa: 'campo' }) + T(150, 395, 'dezenas a centenas', 'lb');
+    if (state.step >= 1) {
+      let big = '';
+      for (let i = 0; i < 900; i++) { const a = M.seeded(71, i) * Math.PI * 2, r = Math.sqrt(M.seeded(72, i)) * 140; big += C(520 + r * Math.cos(a), 170 + r * Math.sin(a) * .95, 3.2, 'var(--accent)', { op: .5 * M.segment(time, .1 + i * .0015, .3 + i * .0015) }); }
+      s += R(370, 20, 300, 300, 'var(--bg)', { rx: 18 }) + big + G(inK(state, time, 1, .6), T(520, 360, 'biblioteca', 'nm', { qa: 'lib' }) + T(520, 395, 'dezenas de milhares', 'lb'));
+    }
+    return K.diagram(s, { w: 680, h: 410 });
+  }
+});
+
+// ---------- 2 · Revelação ----------
+const t02 = S({
+  id: 'placar', kind: 'mock', kicker: 'A surpresa', title: 'O modelo de bases pequenas venceu nas grandes', sources: SRC,
+  caps: ['Na biblioteca global, com 14 a 82 mil amostras por tarefa, o TabPFN com PLS foi comparado ao melhor rival clássico.',
+    'Errou menos em 44 das 46 tarefas, 14% a menos na mediana. Na argila por vis-NIR, 4,69 contra 6,09.'],
+  dur: [1.2, 1.6],
+  render({ state, time }) {
+    const p = pK(state, time, 1, .2, 1.2);
+    const rows = state.step >= 1 ? `<div class="app-row on"><span>tarefas em que errou menos</span><b data-qa-text="v44">${Math.round(44 * p)} de 46</b></div><div class="app-row"><span>redução mediana do erro</span><b>${Math.round(14 * p)}%</b></div><div class="app-row"><span>argila, vis-NIR · RMSE</span><b>4,69 × 6,09</b></div>` : '<div class="app-row"><span>tarefas</span><b>46</b></div><div class="app-row"><span>amostras por tarefa</span><b>14.166 a 82.573</b></div>';
+    return K.app({ title: 'biblioteca OSSL · PLS TabPFN × PLS Cubist', badge: 'números do artigo', body: `<div class="app-hero"><span>rival clássico mais forte</span><b>PLS Cubist</b></div>${rows}` });
+  }
+});
+
+// ---------- 3 · vis-NIR e MIR ----------
+const t03 = S({
+  id: 'regioes', kind: 'explicar', kicker: 'Vocabulário', title: 'Duas regiões de luz, dois tipos de espectro', sources: SRC,
+  caps: ['No vis-NIR, de 400 a 2.500 nm, o solo reflete luz; as bandas de água e argila são fracas e largas.',
+    'No MIR, as vibrações fundamentais das ligações dão bandas fortes e específicas, como a do silicato e a do carbono orgânico.'],
+  dur: [1.4, 1.4],
+  render({ state, time }) {
+    const b1 = { x: 30, y: 46, w: 520, h: 150 }, b2 = { x: 30, y: 296, w: 520, h: 150 };
+    let s = T(30, 30, 'vis-NIR · reflectância', 'nm ac', { a: 'start', qa: 'vis' }) + plot(visnir, 350, 2500, b1, 0, .45, 160, pK(state, time, 0, .1, 1.2, M.linear)) + T(30, 226, '400 nm', 'lb', { a: 'start' }) + T(550, 226, '2.500 nm', 'lb', { a: 'end' });
+    if (state.step >= 1) s += T(30, 282, 'MIR · absorbância', 'nm ac', { a: 'start', qa: 'mir' }) + plot(k => mir(4000 - (k - 600)), 600, 4000, b2, 0, 1.4, 200, pK(state, time, 1, .1, 1.2, M.linear)) + T(30, 476, '4.000 cm⁻¹', 'lb', { a: 'start' }) + T(550, 476, '600 cm⁻¹', 'lb', { a: 'end' });
+    s += seal(550, 515, 'espectros sintéticos');
+    return K.split({ say: 'O artigo usa duas regiões: <span class="sc-term">vis-NIR</span> e <span style="white-space:nowrap"><span class="sc-term">MIR</span>.</span>', read: 'No vis-NIR o eixo é o comprimento de onda; no MIR, o número de onda, em cm⁻¹. Nas duas, o espectro carrega a composição do solo: argila, matéria orgânica, carbonatos. As bandas do vis-NIR são sobretons fracos, como no NIR de alimentos do seu TCC.', visual: svg(s, 580, 525) });
+  }
+});
+
+// ---------- 4 · Escala de campo ----------
+const t04 = S({
+  id: 'campo', kind: 'explicar', kicker: 'Vocabulário', title: 'A escala de campo: poucas amostras, muitas colunas', sources: ['barkov', 'limesoda'],
+  caps: ['Na escala de campo, um talhão de até centenas de hectares rende de 32 a 460 amostras, cada uma com até 2.489 colunas espectrais.'],
+  dur: [1.8],
+  render({ state, time }) {
+    let s = `<path d="M30 60 L520 30 L560 330 L60 380 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>`;
+    for (let i = 0; i < 40; i++) { const u = (i % 8 + .5) / 8, v = (Math.floor(i / 8) + .5) / 5; const x = M.lerp(M.lerp(30, 520, u), M.lerp(60, 560, u), v), y = M.lerp(M.lerp(60, 30, u), M.lerp(380, 330, u), v); s += C(x, y, 8, 'var(--accent)', { op: M.segment(at(state, time, 0), .1 + i * .02, .3 + i * .02) }); }
+    s += G(inK(state, time, 0, 1.1), R(170, 420, 250, 60, 'var(--warm-soft)', { rx: 14 }) + T(295, 460, '13 bases · 39 tarefas', 'nm wm', { qa: 'n' }));
+    return K.split({ say: 'A <span class="sc-term">escala de campo</span> é o mapa de um talhão, feito com poucas amostras.', read: 'O conjunto LimeSoDa reúne 13 bases de sete países, de 0,6 a 473 hectares, com espectrômetros de laboratório e portáteis. Cada base tem três alvos: carbono ou matéria orgânica, pH e argila. São 39 tarefas, todas com mais colunas que amostras.', visual: svg(s, 590, 490) });
+  }
+});
+
+// ---------- 5 · Biblioteca ----------
+const t05 = S({
+  id: 'biblioteca', kind: 'diagrama', kicker: 'Vocabulário', title: 'Do talhão à biblioteca: mais de 2.500 vezes mais amostras', sources: ['barkov', 'ossl'],
+  caps: ['Na régua, que multiplica por 10 a cada marca, as bases de campo ficam entre 32 e 460 amostras.',
+    'As tarefas da biblioteca OSSL vão de 14.166 a 82.573 amostras. É uma biblioteca espectral: muitos solos, de muitos lugares e laboratórios.'],
+  dur: [1.4, 1.6],
+  render({ state, time }) {
+    const X = n => 40 + Math.log10(n / 10) / 4 * 620;
+    let s = L(40, 300, 660, 300, 'var(--ink)', 2) + [[10, '10'], [100, '100'], [1000, '1.000'], [10000, '10.000'], [100000, '100.000']].map(([v, l]) => L(X(v), 300, X(v), 312, 'var(--ink)', 2) + T(X(v), 345, l, 'lb tab')).join('') + T(350, 390, 'amostras por tarefa (escala ×10)', 'lb');
+    const p0 = pK(state, time, 0, .2, 1);
+    s += R(X(32), 180, (X(460) - X(32)) * p0, 90, 'var(--accent)', { rx: 10, op: .8 }) + G(inK(state, time, 0, .9), T((X(32) + X(460)) / 2, 160, 'campo', 'nm ac', { qa: 'campo' }) + T(X(32), 230, '32', 'nm', { a: 'end', extra: 'dx="-10"' }) + T(X(460), 230, '460', 'nm', { a: 'start', extra: 'dx="10"' }));
+    if (state.step >= 1) { const p1 = pK(state, time, 1, .2, 1); s += R(X(14166), 60, (X(82573) - X(14166)) * p1, 90, 'var(--warm)', { rx: 10 }) + G(inK(state, time, 1, .9), T((X(14166) + X(82573)) / 2, 40, 'biblioteca OSSL', 'nm wm', { qa: 'ossl' }) + T(X(14166), 115, '14.166', 'nm', { a: 'end', extra: 'dx="-10"' }) + T(X(82573), 184, '82.573', 'nm', { a: 'end' })); }
+    return K.diagram(s, { w: 700, h: 405 });
+  }
+});
+
+// ---------- 6 · Direta × indireta ----------
+const t06 = S({
+  id: 'direta', kind: 'explicar', kicker: 'Vocabulário', title: 'Nem toda propriedade aparece no espectro', sources: SRC,
+  caps: ['A argila tem bandas próprias: o espectro a mede de forma direta.',
+    'O pH não tem banda própria. Ele é previsto porque anda junto com a argila e a matéria orgânica: é uma propriedade indireta.'],
+  dur: [1.2, 1.4],
+  render({ state, time }) {
+    let s = G(inK(state, time, 0, .1), R(10, 160, 170, 90, 'var(--bg)', { rx: 16 }) + T(95, 214, 'espectro', 'nm') + arrow(185, 205, 300, 205, 'var(--accent)', 5) + R(305, 160, 170, 90, 'var(--accent-soft)', { rx: 16 }) + T(390, 214, 'argila', 'nm ac', { qa: 'argila' }) + T(242, 190, 'banda', 'lb'));
+    if (state.step >= 1) s += G(inK(state, time, 1, .1), arrow(390, 255, 390, 340, 'var(--warm)', 4, 1, { dash: '8 8' }) + R(305, 345, 170, 90, 'var(--warm-soft)', { rx: 16 }) + T(390, 400, 'pH', 'nm wm', { qa: 'ph' }) + T(400, 305, 'anda junto', 'lb', { a: 'start' }));
+    return K.split({ say: 'Uma propriedade <span class="sc-term">direta</span> absorve luz; uma <span class="sc-term">indireta</span> só aparece por tabela.', read: 'Matéria orgânica, minerais de argila, carbonatos e óxidos de ferro são diretos. pH, capacidade de troca e nutrientes são indiretos: o modelo só os acerta se eles variarem junto com os diretos naquela região. O artigo testa se o TabPFN vai bem nos dois grupos.', visual: svg(s, 560, 450) });
+  }
+});
+
+// ---------- 7 · Prática ----------
+const t07 = quiz({
+  id: 'pratica-indireta', title: 'Preveja antes de conferir', sources: SRC,
+  question: 'Qual destas propriedades o espectro tende a prever só de forma indireta?',
+  hint: 'Qual delas não tem uma banda de absorção própria?',
+  correct: 'fosforo', options: [{ value: 'fosforo', label: 'Fósforo extraível (Mehlich-3)' }, { value: 'carbono', label: 'Carbono orgânico' }, { value: 'argila', label: 'Argila' }],
+  feedback: {
+    fosforo: 'Isso. O fósforo extraível não tem banda própria; só aparece se andar junto com constituintes ativos. No artigo, ele foi mal previsto por todos os modelos: o espectro quase não carrega essa informação.',
+    carbono: 'O carbono orgânico é direto: a matéria orgânica tem bandas próprias, fortes no MIR. Tanto que todos os bons modelos o previram bem. O indireto aqui é o fósforo extraível.',
+    argila: 'A argila é direta: os minerais de argila absorvem, por exemplo perto de 2.200 nm. O indireto da lista é o fósforo extraível, sem banda própria.'
+  }
+});
+
+// ---------- 8 · PCA ----------
+const t08 = S({
+  id: 'pca', kind: 'explicar', kicker: 'Vocabulário', title: 'PCA: a direção em que os espectros mais variam', sources: SRC,
+  caps: ['Cada ponto é um espectro, resumido em dois eixos; a cor mais escura indica mais argila. A PCA pega a direção de maior espalhamento, sem olhar a argila.'],
+  dur: [2],
+  render({ state, time }) {
+    let s = cloud(state, time, 0) + G(inK(state, time, 0, 1), arrow(70, 230, 500, 170, 'var(--warm)', 5, 1, { head: 16 }) + T(510, 140, 'PCA 1', 'nm wm', { qa: 'pca' }));
+    s += seal(560, 330, 'nuvem ilustrativa');
+    return K.split({ say: 'A <span class="sc-term">PCA</span> resume as colunas nos eixos de maior variação dos espectros.', read: 'Ela é não supervisionada: nunca vê o alvo. Por isso o eixo de maior variação pode ser, por exemplo, umidade ou tamanho de partícula, e não a argila. Em compensação, a mesma PCA serve para qualquer propriedade.', visual: svg(s, 560, 345) });
+  }
+});
+
+// ---------- 9 · PLS ----------
+const t09 = S({
+  id: 'pls', kind: 'explicar', kicker: 'Vocabulário', title: 'PLS: a direção que acompanha a argila', sources: SRC,
+  caps: ['O PLS escolhe a direção em que a argila mais varia junto com o espectro. Essas direções são as variáveis latentes.'],
+  dur: [2],
+  render({ state, time }) {
+    let s = cloud(state, time, 0) + G(inK(state, time, 0, .9), arrow(70, 230, 500, 170, 'var(--faint)', 3, 1, { dash: '8 8' }) + T(510, 140, 'PCA 1', 'lb')) + G(inK(state, time, 0, 1.3), arrow(260, 300, 300, 85, 'var(--warm)', 5, 1, { head: 16 }) + T(320, 80, 'PLS 1', 'nm wm', { a: 'start', qa: 'pls' }));
+    s += seal(560, 330, 'nuvem ilustrativa');
+    return K.split({ say: 'O <span class="sc-term">PLS</span> resume o espectro em <span class="sc-term">variáveis latentes</span> alinhadas ao alvo.', read: 'Na regressão PLS, uma reta é ajustada sobre essas variáveis. A ideia do artigo é outra: usar as mesmas variáveis latentes como entrada de qualquer modelo, inclusive do TabPFN. O preço é refazer a projeção para cada alvo.', visual: svg(s, 560, 345) });
+  }
+});
+
+// ---------- 10 · Três rotas ----------
+const t10 = S({
+  id: 'rotas', kind: 'diagrama', kicker: 'O mecanismo', title: 'Três caminhos do espectro até o TabPFN', sources: SRC,
+  caps: ['Rota 1: o espectro inteiro, com mais de mil colunas, entra direto no TabPFN.',
+    'Rota 2: a PCA reduz o espectro a alguns eixos de maior variação, e só eles entram.',
+    'Rota 3: o PLS reduz a variáveis latentes alinhadas à argila. Essa combinação o artigo chama de PLS TabPFN.'],
+  dur: [1.4, 1.4, 1.4],
+  render({ state, time }) {
+    const lane = (k, y, label, n) => {
+      const e = inK(state, time, k, .1), on = state.step === k, p = pK(state, time, k, .3, 1);
+      let bars = ''; for (let i = 0; i < n; i++) bars += R(250 + i * (n > 20 ? 4.6 : 22), y + 10, n > 20 ? 3 : 16, 60, 'var(--accent)', { rx: 2, op: n > 20 ? .5 : .85 });
+      return G(e, R(0, y, 200, 80, on ? 'var(--warm-soft)' : 'var(--bg)', { rx: 14 }) + T(100, y + 50, label, on ? 'nm wm' : 'nm', { qa: 'rota' + k }) + arrow(205, y + 40, 240, y + 40, 'var(--muted)', 3) + bars + arrow(500, y + 40, M.lerp(500, 560, p), y + 40, on ? 'var(--warm)' : 'var(--muted)', 3) + R(565, y + 5, 130, 70, 'var(--accent-soft)', { rx: 14 }) + T(630, y + 49, 'TabPFN', 'nm ac'));
+    };
+    const s = lane(0, 10, 'inteiro', 52) + lane(1, 130, 'PCA', 6) + lane(2, 250, 'PLS', 6);
+    return K.diagram(s + seal(695, 370, 'número de colunas ilustrativo'), { w: 700, h: 380 });
+  }
+});
+
+// ---------- 11 · Prática: trocar o alvo ----------
+const t11 = quiz({
+  id: 'pratica-alvo', title: 'E se o alvo mudar?', sources: SRC,
+  question: 'Você já tem PCA e PLS ajustados para prever argila. Agora quer prever pH com os mesmos espectros. O que precisa ser refeito?',
+  hint: 'Qual das duas projeções olha o alvo?',
+  correct: 'pls', options: [{ value: 'pls', label: 'Só a projeção PLS' }, { value: 'pca', label: 'Só a projeção PCA' }, { value: 'ambas', label: 'As duas' }],
+  feedback: {
+    pls: 'Isso. A PCA nunca viu a argila, então serve igual para o pH. O PLS foi alinhado à argila: para o pH, outras direções importam, e a projeção precisa ser refeita. É a desvantagem que o artigo aponta.',
+    pca: 'É o contrário: a PCA ignora o alvo e continua valendo. O PLS foi escolhido para acompanhar a argila e precisa ser refeito para o pH.',
+    ambas: 'A PCA não depende do alvo, só dos espectros; pode ser reaproveitada. Só a projeção PLS, alinhada à argila, precisa ser refeita para o pH.'
+  }
+});
+
+// ---------- 12 · Modelos ----------
+const t12 = S({
+  id: 'modelos', kind: 'explicar', kicker: 'O estudo', title: 'Seis famílias de modelos em disputa', sources: SRC,
+  caps: ['Os clássicos: regressão linear e PLSR; Random Forest; e o Cubist, forte em solos.',
+    'Os neurais: uma rede convolucional 1D, também em comitê de várias redes, e o TabPFN-3, só em contexto.'],
+  dur: [1.4, 1.2],
+  render({ state, time }) {
+    const chip = (x, y, n, sub, k, on) => G(inK(state, time, k, .1 + (x > 100 ? .2 : 0)), R(x, y, 275, 84, on ? 'var(--warm-soft)' : 'var(--bg)', { rx: 16 }) + T(x + 22, y + 38, n, on ? 'nm wm' : 'nm', { a: 'start', qa: 'm' + n }) + T(x + 22, y + 70, sub, 'lb', { a: 'start' }));
+    let s = chip(0, 0, 'linear e PLSR', 'retas', 0) + chip(295, 0, 'Random Forest', 'árvores', 0) + chip(0, 104, 'Cubist', 'regras + vizinhos', 0, state.step === 0) + chip(295, 104, 'CNN e comitê', 'convolução 1D', 1) + chip(0, 230, 'TabPFN-3', 'contexto, sem treino', 1, state.step === 1);
+    return K.split({ say: 'O <span class="sc-term">Cubist</span> é o rival clássico a bater: regras, retas e vizinhos.', read: 'Ele divide os dados em regras, ajusta uma reta em cada uma e corrige a previsão pelos vizinhos mais parecidos. Em solos, é um dos mais usados. Todos os modelos, exceto o TabPFN, tiveram hiperparâmetros otimizados.', visual: svg(s, 575, 320) });
+  }
+});
+
+// ---------- 13 · 14 configurações ----------
+const t13 = S({
+  id: 'config', kind: 'diagrama', kicker: 'O estudo', title: 'Catorze combinações de modelo e redução', sources: SRC,
+  caps: ['Quatro modelos podem receber o espectro inteiro, a PCA ou o PLS: são 12 combinações. As redes convolucionais só usam o espectro inteiro.',
+    'Com a CNN e o comitê de CNNs, são 14. Três delas usam o TabPFN.'],
+  dur: [2, 1.2],
+  render({ state, time }) {
+    const rows = ['linear', 'Random Forest', 'Cubist', 'TabPFN'], cols = ['inteiro', 'PCA', 'PLS'];
+    let s = cols.map((c, j) => T(310 + j * 130, 30, c, 'lb')).join('');
+    rows.forEach((r, i) => {
+      s += T(230, 92 + i * 74, r, i === 3 && state.step === 1 ? 'nm wm' : 'nm', { a: 'end', qa: 'row' + i });
+      cols.forEach((c, j) => { const k = i * 3 + j, on = i === 3 && state.step === 1; s += R(250 + j * 130, 56 + i * 74, 120, 56, on ? 'var(--warm)' : 'var(--accent)', { rx: 10, op: (on ? .85 : .3) * M.segment(at(state, time, 0), .1 + k * .08, .3 + k * .08) }); });
+    });
+    s += G(inK(state, time, 1, .1), R(250, 360, 120, 56, 'var(--accent)', { rx: 10, op: .3 }) + R(380, 360, 120, 56, 'var(--accent)', { rx: 10, op: .3 }) + T(230, 396, 'CNN · comitê', 'nm', { a: 'end' }) + T(640, 396, '14', 'vl', { qa: 'n14' }));
+    return K.diagram(s, { w: 700, h: 430 });
+  }
+});
+
+// ---------- 14 · Protocolo ----------
+const STEPS14 = ['SNV', 'padroniza', 'reduz?', 'modelo', 'log?'];
+const t14 = S({
+  id: 'protocolo', kind: 'diagrama', kicker: 'O mecanismo', title: 'Uma esteira igual para todos', sources: SRC,
+  caps: ['Toda tarefa passa pela mesma esteira: SNV, padronização das colunas, redução opcional, o modelo e o logaritmo do alvo quando ele é assimétrico.',
+    'A padronização usa só as amostras de treino de cada dobra. O número de componentes da PCA ou do PLS é tratado como hiperparâmetro.',
+    'A validação cruzada é aninhada: 5 dobras externas medem o erro; dentro de cada uma, outra divisão escolhe os hiperparâmetros.'],
+  dur: [1.6, 1.4, 1.6],
+  render({ state, time }) {
+    let s = STEPS14.map((n, i) => { const e = M.enter(at(state, time, 0), .1 + i * .2, .4), on = state.step === 1 && (i === 1 || i === 2); return G(e, R(i * 140, 10, 124, 70, on ? 'var(--warm-soft)' : 'var(--accent-soft)', { rx: 14 }) + T(i * 140 + 62, 54, n, on ? 'nm wm' : 'nm ac', { qa: 's' + i }) + (i < 4 ? arrow(i * 140 + 126, 45, i * 140 + 138, 45, 'var(--muted)', 2, 1, { head: 8 }) : '')); }).join('');
+    if (state.step >= 2) {
+      const e = inK(state, time, 2, .1);
+      let g = '';
+      for (let f = 0; f < 5; f++) for (let i = 0; i < 5; i++) g += R(60 + i * 120, 140 + f * 52, 112, 40, i === f ? 'var(--warm)' : 'var(--accent)', { rx: 6, op: i === f ? .9 : .35 });
+      const inner = pK(state, time, 2, .8, 1.4);
+      g += R(60 + 5, 140 + 6, 112 * 4 + 8 * 3 - 10, 28, 'none', { rx: 6, stroke: 'var(--ink)', sw: 2, dash: '6 6', op: inner });
+      s += G(e, g + T(40, 170, '1', 'lb tab', { a: 'end' }) + T(40, 378, '5', 'lb tab', { a: 'end' }) + T(350, 420, 'teste externo em âmbar; tracejado: divisão interna', 'lb', { qa: 'leg' }));
+    }
+    return K.diagram(s, { w: 700, h: 450 });
+  }
+});
+
+// ---------- 15 · Prática: vazamento ----------
+const t15 = quiz({
+  id: 'pratica-vazamento', title: 'Diagnostique', sources: SRC,
+  question: 'Uma pesquisadora calcula a média e o desvio de cada coluna com todas as amostras e só depois divide as dobras. O que acontece com o erro estimado?',
+  hint: 'O teste deve ser amostra que o processo nunca viu.',
+  correct: 'otimista', options: [{ value: 'otimista', label: 'Tende a sair otimista' }, { value: 'nada', label: 'Nada: é só escala' }, { value: 'pessimista', label: 'Tende a sair pessimista' }],
+  feedback: {
+    otimista: 'Isso. A média e o desvio já carregam informação das amostras de teste: é um vazamento, pequeno, mas real. O artigo calcula a padronização só no treino de cada dobra.',
+    nada: 'Parece só escala, mas a escala foi calculada com o teste junto. O modelo recebe uma pista sobre o teste, e o erro tende a parecer menor do que seria em amostras novas.',
+    pessimista: 'O vazamento favorece o modelo, não o prejudica: a padronização já conhece o teste, e o erro tende a sair menor do que em amostras novas.'
+  }
+});
+
+// ---------- 16 · Distância ao melhor ----------
+const t16 = S({
+  id: 'distancia', kind: 'explicar', kicker: 'Vocabulário', title: 'Quanto pior que o melhor da tarefa', sources: SRC,
+  caps: ['As tarefas têm unidades diferentes, então o artigo ordena os modelos pelo RMSE em cada uma e compara os postos.',
+    'Também mede a distância ao melhor: na argila por vis-NIR, o PLS Cubist erra 6,09 e o melhor, 4,69, ou seja, 30% a mais.'],
+  dur: [1.2, 1.6],
+  render({ state, time }) {
+    let s = G(inK(state, time, 0, .1), T(0, 30, 'argila, vis-NIR · RMSE (% m/m)', 'lb', { a: 'start' }) + hbars([{ name: 'PLS TabPFN', v: 4.69, hl: state.step === 1 }, { name: 'PLS Cubist', v: 6.09, color: 'var(--faint)' }], { x: 0, y: 50, w: 300, bh: 46, gap: 22, labelW: 170, d: 2, max: 6.5 }));
+    s += G(inK(state, time, 1, .3), R(60, 220, 440, 90, 'var(--warm-soft)', { rx: 16 }) + T(280, 262, '6,09 ÷ 4,69 = 1,30', 'nm wm tab', { qa: 'conta' }) + T(280, 296, '30% acima do melhor', 'lb'));
+    return K.split({ say: 'A <span class="sc-term">distância ao melhor</span> diz quanto o erro de um modelo passa o do melhor da tarefa.', read: 'Postos dizem quem ganhou; a distância diz por quanto. Um modelo pode ser segundo colocado a 1% do primeiro, ou a 40%. O artigo reporta as duas coisas e a contagem de tarefas em que cada um ficou perto do melhor.', visual: svg(s, 560, 330) });
+  }
+});
+
+// ---------- 17 · Resultados no campo ----------
+const t17 = S({
+  id: 'res-campo', kind: 'diagrama', kicker: 'Prova real', title: 'No campo, as três versões do TabPFN na frente', sources: SRC,
+  caps: ['Nas 39 tarefas de campo, as três versões do TabPFN ficaram nas primeiras posições, com o PLS TabPFN em primeiro. Ficou a até 10% do melhor em 77% das tarefas.',
+    'Em pares, o PLS TabPFN errou menos que o PLS Cubist em 30 de 39 tarefas, por pouco: 4,3% na mediana.'],
+  dur: [1.6, 1.6],
+  render({ state, time }) {
+    const order = [['PLS TabPFN', 'var(--warm)', .8], ['TabPFN', 'var(--accent)', .3], ['PCA TabPFN', 'var(--accent)', .3], ['PLS Cubist', 'var(--faint)', .45], ['PLSR', 'var(--faint)', .45]];
+    let s = T(0, 26, 'ordem por posto médio', 'lb', { a: 'start' });
+    order.forEach(([n, c, o], i) => { const e = M.enter(at(state, time, 0), .1 + i * .12, .4); s += G(e, T(28, 74 + i * 52, (i + 1) + 'º', 'nm tab', { a: 'end' }) + R(40, 50 + i * 52, 280 - i * 30, 38, c, { rx: 8, op: o }) + T(52, 77 + i * 52, n, i === 0 ? 'nm' : 'nm', { a: 'start', qa: 'o' + i })); });
+    if (state.step >= 1) {
+      const p = pK(state, time, 1, .2, 1.2, M.easeOutCubic);
+      s += G(inK(state, time, 1, .05), T(380, 26, 'PLS TabPFN venceu…', 'lb', { a: 'start' }) + FIELD_PAIR.map(([n, w, m], i) => { const y = 50 + i * 100; return T(380, y + 26, 'contra ' + n, 'nm', { a: 'start', qa: 'p' + i }) + R(380, y + 40, 300, 26, 'var(--bg)', { rx: 6 }) + R(380, y + 40, 300 * w / 39 * p, 26, i === 0 ? 'var(--warm)' : 'var(--accent)', { rx: 6 }) + T(380, y + 92, `${w}/39 · −${fx(m, m % 1 ? 1 : 0)}% na mediana`, 'lb tab', { a: 'start' }); }).join(''));
+    }
+    s += seal(690, 372, 'ordem real; barras de posto ilustrativas');
+    return K.diagram(s, { w: 700, h: 382 });
+  }
+});
+
+// ---------- 18 · Resultados na biblioteca ----------
+const t18 = S({
+  id: 'res-ossl', kind: 'diagrama', kicker: 'Prova real', title: 'Na biblioteca, a distância aumenta', sources: SRC,
+  caps: ['Nas 46 tarefas da biblioteca, o PLS TabPFN foi o melhor em 31 e ficou a até 1% do melhor em 89%.',
+    'Em pares, errou menos que o PLS Cubist em 44 de 46 tarefas, com 14% a menos na mediana. Os modelos lineares ficaram em último.'],
+  dur: [1.4, 1.6],
+  render({ state, time }) {
+    const p0 = pK(state, time, 0, .2, 1.2);
+    let s = T(0, 26, 'PLS TabPFN em 46 tarefas', 'lb', { a: 'start' });
+    for (let i = 0; i < 46; i++) { const best = i < 31, near = i < 41; s += R((i % 23) * 29, 50 + Math.floor(i / 23) * 50, 24, 40, best ? 'var(--accent)' : near ? 'var(--accent-soft)' : 'var(--bg)', { rx: 5, op: M.segment(at(state, time, 0), .1 + i * .02, .3 + i * .02) }); }
+    s += G(inK(state, time, 0, 1.2), T(0, 180, '31 melhores', 'nm ac', { a: 'start', qa: 'm31' }) + T(260, 180, '89% a até 1%', 'lb', { a: 'start' }));
+    if (state.step >= 1) {
+      const p = pK(state, time, 1, .2, 1.2, M.easeOutCubic);
+      s += G(inK(state, time, 1, .05), OSSL_PAIR.map(([n, w, m], i) => { const y = 220 + i * 62; return T(0, y + 26, 'contra ' + n, 'nm', { a: 'start', qa: 'q' + i }) + R(230, y + 6, 280, 28, 'var(--bg)', { rx: 6 }) + R(230, y + 6, 280 * w / 46 * p, 28, i === 0 ? 'var(--warm)' : 'var(--accent)', { rx: 6 }) + T(525, y + 28, `${w}/46 · −${m}%`, 'lb tab', { a: 'start' }); }).join(''));
+    }
+    return K.diagram(s, { w: 690, h: 410 });
+  }
+});
+
+// ---------- 19 · Exemplos ----------
+const EX = [['carbono · MIR', '1,00–1,06', '1,15–1,22', 'empate prático'], ['carbonatos · vis-NIR', '2,71', '3,98', '+47%'], ['argila · vis-NIR', '4,69', '6,09', '+30%'], ['fósforo · Mehlich-3', 'ruim', 'ruim', 'todos falham']];
+const t19 = S({
+  id: 'exemplos', kind: 'mock', kicker: 'Prova real', title: 'Às vezes empata, às vezes dispara', sources: SRC,
+  caps: ['No carbono por MIR, todos os modelos fortes ficaram a até 0,2 ponto: ali, um modelo simples basta.',
+    'Nos carbonatos e na argila por vis-NIR, o TabPFN com PLS errou bem menos que o Cubist com PLS.',
+    'E no fósforo extraível, todos erraram muito: o espectro quase não carrega essa informação.'],
+  dur: [1.2, 1.4, 1.2],
+  render({ state, time }) {
+    let s = T(0, 30, 'tarefa', 'lb', { a: 'start' }) + T(300, 30, 'TabPFN', 'lb') + T(430, 30, 'Cubist', 'lb') + T(690, 30, 'diferença', 'lb', { a: 'end' }) + L(0, 46, 690, 46, 'var(--line)', 2);
+    const vis = [0, 1, 1, 2];
+    EX.forEach(([n, a, b, d], i) => {
+      const k = vis[i], e = inK(state, time, k, .1 + (i === 2 ? .3 : 0)), y = 90 + i * 70, on = state.step === k;
+      s += G(e, R(0, y - 38, 700, 58, on ? 'var(--warm-soft)' : 'transparent', { rx: 12 }) + T(10, y, n, 'nm', { a: 'start', qa: 'e' + i }) + T(300, y, a, 'nm tab') + T(430, y, b, 'nm tab') + T(690, y, d, on ? 'nm wm' : 'lb', { a: 'end' }));
+    });
+    s += seal(690, 380, 'RMSE em % m/m, números do artigo');
+    return K.diagram(s, { w: 700, h: 390 });
+  }
+});
+
+// ---------- 20 · Prática: calcular ----------
+const t20 = quiz({
+  id: 'pratica-conta', title: 'Faça a conta', sources: SRC,
+  question: 'Nos carbonatos por vis-NIR, o PLS TabPFN errou 2,71 e o PLS Cubist, 3,98. Quantos por cento o erro do Cubist fica acima do erro do TabPFN?',
+  hint: 'Divida o erro do Cubist pelo do TabPFN.',
+  correct: 'p47', options: [{ value: 'p47', label: '47%' }, { value: 'p32', label: '32%' }, { value: 'p127', label: '127%' }],
+  feedback: {
+    p47: 'Isso: 3,98 ÷ 2,71 = 1,47, ou seja, 47% acima. É o número que o artigo dá.',
+    p32: '32% é a conta pelo outro lado: (3,98 − 2,71) ÷ 3,98, quanto o TabPFN reduz em relação ao Cubist. Acima do TabPFN, o Cubist fica 3,98 ÷ 2,71 = 1,47, ou 47%.',
+    p127: '1,27 é a diferença em pontos, 3,98 − 2,71, não uma porcentagem. Em proporção: 3,98 ÷ 2,71 = 1,47, ou 47% acima.'
+  }
+});
+
+// ---------- 21 · Por grupo ----------
+const t21 = S({
+  id: 'grupos', kind: 'diagrama', kicker: 'Variação', title: 'A melhor versão muda com a escala e a região', sources: SRC,
+  caps: ['No campo, para propriedades diretas, o espectro inteiro venceu no MIR e a PCA venceu no vis-NIR.',
+    'Para o pH, indireto, o PLS TabPFN foi o melhor nas duas regiões. Sem redução, o TabPFN caiu para o posto 5,4 no vis-NIR.',
+    'Na biblioteca, o PLS TabPFN ficou em 1º nos quatro grupos. O ganho sobre o Cubist foi maior no vis-NIR: 22% e 17%.'],
+  dur: [1.4, 1.4, 1.6],
+  render({ state, time }) {
+    const cell = (x, y, title, win, sub, k, on) => G(inK(state, time, k, .1 + (x > 300 ? .2 : 0)), R(x, y, 330, 120, on ? 'var(--warm-soft)' : 'var(--bg)', { rx: 16 }) + T(x + 20, y + 36, title, 'lb', { a: 'start' }) + T(x + 20, y + 76, win, on ? 'nm wm' : 'nm ac', { a: 'start', qa: 'g' + k + x }) + T(x + 20, y + 106, sub, 'lb', { a: 'start' }));
+    let s = T(0, 26, 'campo', 'nm', { a: 'start' });
+    s += cell(0, 40, 'MIR · diretas', 'TabPFN inteiro', 'posto 2,2', 0, state.step === 0) + cell(350, 40, 'vis-NIR · diretas', 'PCA TabPFN', 'posto 2,4', 0, state.step === 0);
+    s += cell(0, 175, 'MIR · pH', 'PLS TabPFN', '1º lugar', 1, state.step === 1) + cell(350, 175, 'vis-NIR · pH', 'PLS TabPFN 3,3', 'inteiro: 5,4', 1, state.step === 1);
+    if (state.step >= 2) s += G(inK(state, time, 2, .1), T(0, 336, 'biblioteca', 'nm', { a: 'start' }) + R(0, 350, 680, 80, 'var(--warm-soft)', { rx: 16 }) + T(20, 400, 'PLS TabPFN 1º nos 4 grupos', 'nm wm', { a: 'start', qa: 'lib' }) + T(660, 400, 'vis-NIR: −22% / −17%', 'lb', { a: 'end' }));
+    return K.diagram(s, { w: 690, h: 440 });
+  }
+});
+
+// ---------- 22 · Por que o PLS ajuda ----------
+const t22 = S({
+  id: 'pls-ajuda', kind: 'explicar', kicker: 'O modelo', title: 'O PLS ajuda muito na biblioteca e pouco no campo', sources: SRC,
+  caps: ['Com PLS, o Cubist melhorou em 26 de 39 tarefas de campo e em 43 de 46 da biblioteca.',
+    'O TabPFN, só em 20 de 39 no campo, quase cara ou coroa, mas em 44 de 46 na biblioteca.'],
+  dur: [1.4, 1.4],
+  render({ state, time }) {
+    const bar = (y, n, a, b, k) => { const e = inK(state, time, k, .1), p = pK(state, time, k, .3, 1.1, M.easeOutCubic); return G(e, T(0, y, n, 'nm', { a: 'start', qa: 'b' + k }) + T(0, y + 42, 'campo', 'lb', { a: 'start' }) + R(130, y + 22, 300, 28, 'var(--bg)', { rx: 6 }) + R(130, y + 22, 300 * a / 39 * p, 28, 'var(--accent)', { rx: 6, op: .6 }) + T(560, y + 44, `${a}/39`, 'nm tab', { a: 'end' }) + T(0, y + 92, 'biblioteca', 'lb', { a: 'start' }) + R(130, y + 72, 300, 28, 'var(--bg)', { rx: 6 }) + R(130, y + 72, 300 * b / 46 * p, 28, 'var(--accent)', { rx: 6 }) + T(560, y + 94, `${b}/46`, 'nm tab', { a: 'end' })); };
+    let s = bar(30, 'Cubist com PLS', 26, 43, 0) + bar(190, 'TabPFN com PLS', 20, 44, 1);
+    s += G(inK(state, time, 1, 1), L(130 + 150, 210, 130 + 150, 300, 'var(--warm)', 3, { dash: '6 6' }) + T(290, 330, 'metade', 'lb wm', { a: 'start' }));
+    return K.split({ say: 'O PLS ajuda porque já entrega ao modelo só o que acompanha o alvo.', read: 'Com dezenas de milhares de amostras, o TabPFN ganha com uma entrada mais curta e alinhada à propriedade. No campo, com poucas amostras, o espectro inteiro ou a PCA às vezes se saíram melhor. Por isso o artigo recomenda decidir a redução caso a caso.', visual: svg(s, 570, 345) });
+  }
+});
+
+// ---------- 23 · Custo ----------
+const t23 = S({
+  id: 'custo', kind: 'diagrama', kicker: 'Variação', title: 'O custo sai do treino e vai para a predição', sources: SRC,
+  caps: ['Treino com ajuste de hiperparâmetros: o TabPFN fica quase constante, porque só guarda o contexto. PLS Cubist e CNN chegam a 34 h e 20 h por dobra.',
+    'Na predição, a conta se inverte: o TabPFN leva até 2,4 min por dobra na biblioteca. Com PLS, cai para 1,3 min. A CNN prevê em milissegundos.'],
+  dur: [1.6, 1.6],
+  render({ state, time }) {
+    const X = n => 60 + Math.log10(n / 10) / 5 * 270, Y = t => 300 - Math.log10(t / .001) / Math.log10(200000 / .001) * 260;
+    const panel = (x0, title, curves, k) => { const e = inK(state, time, k, .05), p = pK(state, time, k, .3, 1.3, M.linear); let s = T(x0 + 60, 26, title, 'nm', { a: 'start', qa: 'h' + k }) + L(x0 + 60, 300, x0 + 330, 300, 'var(--ink)', 2) + L(x0 + 60, 300, x0 + 60, 40, 'var(--ink)', 2) + T(x0 + 195, 335, 'amostras →', 'lb'); curves.forEach(([n, f, col, lx]) => { const pts = []; for (let i = 0; i <= 40 * p; i++) { const nn = Math.pow(10, 1 + i / 40 * 4.9); pts.push([x0 + X(nn), Y(f(nn))]); } if (pts.length > 1) s += path(pts, col, 4); s += T(x0 + X(Math.pow(10, 5.9)) + 4, Y(f(Math.pow(10, 5.9))) + lx, n, col === 'var(--warm)' ? 'nm wm' : 'lb', { a: 'end', op: p > .9 ? 1 : 0 }); }); return G(e, s); };
+    let s = panel(0, 'treino', [['TabPFN', n => 2, 'var(--warm)', -14], ['PLS Cubist', n => .02 * n * Math.log10(n) * 4, 'var(--faint)', 30]], 0);
+    if (state.step >= 1) s += panel(360, 'predição', [['TabPFN', n => 2e-6 * n * n / 30 + .2, 'var(--warm)', -14], ['CNN', n => .00002 * n + .001, 'var(--faint)', 30]], 1);
+    s += seal(690, 380, 'esquema da Fig. 10; curvas ilustrativas');
+    return K.diagram(s, { w: 700, h: 390 });
+  }
+});
+
+// ---------- 24 · Prática: dobrar o teste ----------
+const t24 = quiz({
+  id: 'pratica-tempo', title: 'E se o teste dobrar?', sources: SRC,
+  question: 'Na biblioteca, o tempo de predição do TabPFN cresceu mais ou menos com o quadrado do tamanho do teste. Se o conjunto de teste dobrar, o tempo…',
+  hint: 'Dobrar e elevar ao quadrado.',
+  correct: 'x4', options: [{ value: 'x4', label: '…fica perto de 4 vezes maior' }, { value: 'x2', label: '…dobra' }, { value: 'igual', label: '…não muda: não há treino' }],
+  feedback: {
+    x4: 'Isso: crescimento quadrático, 2² = 4. Foi o que o artigo observou para TabPFN, PLS TabPFN e PLS Cubist na biblioteca.',
+    x2: 'Dobraria se o crescimento fosse linear. O artigo viu crescimento perto do quadrático: dobrar o teste multiplica o tempo por cerca de 2² = 4.',
+    igual: 'Não ter treino tira o custo do treino, não da predição. O TabPFN processa contexto e teste juntos, e o tempo cresce perto do quadrado do tamanho: cerca de 4 vezes.'
+  }
+});
+
+// ---------- 25 · Menos decisões ----------
+const DECIS = ['pré-processamento', 'seleção de variáveis', 'redução de dimensão', 'hiperparâmetros', 'pós-processamento'];
+const t25 = S({
+  id: 'decisoes', kind: 'explicar', kicker: 'O modelo', title: 'Menos decisões, menos chance de errar', sources: SRC,
+  caps: ['Cada decisão de modelagem é uma chance de vazamento ou de sobreajuste. Sem otimizar hiperparâmetros, o TabPFN elimina uma das maiores.'],
+  dur: [1.8],
+  render({ state, time }) {
+    let s = DECIS.map((d, i) => { const e = M.enter(at(state, time, 0), .1 + i * .15, .4), cut = i === 3, p = pK(state, time, 0, 1.1, 1.6); return G(e, R(0, 10 + i * 66, 520, 54, cut ? 'var(--warm-soft)' : 'var(--bg)', { rx: 12 }) + T(24, 46 + i * 66, d, cut ? 'nm wm' : 'nm', { a: 'start', qa: 'd' + i }) + (cut ? L(20, 37 + i * 66, M.lerp(20, 300, p), 37 + i * 66, 'var(--warm)', 4) + T(500, 46 + i * 66, 'TabPFN: não precisa', 'lb', { a: 'end', op: p }) : '')); }).join('');
+    return K.split({ say: 'Para os autores, o maior ganho prático do TabPFN é deixar menos espaço para erro.', read: 'Em solos, a modelagem soma escolhas interdependentes, e cada uma, feita sem cuidado, pode vazar informação do teste. Um modelo com menos botões é mais fácil de usar corretamente, e o pesquisador pode gastar o tempo na pergunta de solo, não no ajuste.', visual: svg(s, 530, 345) });
+  }
+});
+
+// ---------- 26 · IID × OOD ----------
+const t26 = S({
+  id: 'iid', kind: 'explicar', kicker: 'Vocabulário', title: 'Teste parecido com o treino, ou teste de outro lugar', sources: SRC,
+  caps: ['No artigo, as dobras foram sorteadas: treino e teste vêm da mesma população. Isso é avaliação IID. Testar em local, instrumento ou laboratório novo é OOD.'],
+  dur: [1.8],
+  render({ state, time }) {
+    const cols = ['var(--accent)', 'var(--warm)', 'var(--ink)'];
+    let s = T(130, 26, 'IID: sorteio', 'nm', { qa: 'iid' }) + T(430, 26, 'OOD: local novo', 'nm', { qa: 'ood' });
+    for (let i = 0; i < 30; i++) { const site = i % 3, test = M.seeded(81, i) < .25, e = M.segment(at(state, time, 0), .1 + i * .02, .3 + i * .02); s += C(30 + (i % 6) * 40, 70 + Math.floor(i / 6) * 50, 13, cols[site], { op: e * (test ? 1 : .35) }) + (test ? C(30 + (i % 6) * 40, 70 + Math.floor(i / 6) * 50, 18, 'none', { stroke: 'var(--ink)', sw: 2, op: e }) : ''); }
+    for (let i = 0; i < 30; i++) { const site = Math.floor(i / 10), test = site === 1, e = M.segment(at(state, time, 0), .8 + i * .02, 1 + i * .02); s += C(330 + (i % 6) * 40, 70 + Math.floor(i / 6) * 50, 13, cols[site], { op: e * (test ? 1 : .35) }) + (test ? C(330 + (i % 6) * 40, 70 + Math.floor(i / 6) * 50, 18, 'none', { stroke: 'var(--ink)', sw: 2, op: e }) : ''); }
+    s += T(280, 340, 'contorno = teste · cor = local', 'lb');
+    return K.split({ say: 'Na avaliação <span style="white-space:nowrap"><span class="sc-term">IID</span>,</span> o teste vem da mesma população; na <span style="white-space:nowrap"><span class="sc-term">OOD</span>,</span> de fora dela.', read: 'IID quer dizer independente e identicamente distribuído; OOD, fora da distribuição. Na prática, bibliotecas são usadas em locais e instrumentos que não estavam nelas, e mudanças assim costumam piorar os modelos. O artigo não testou esse caso.', visual: svg(s, 560, 355) });
+  }
+});
+
+// ---------- 27 · Divisões ----------
+const t27 = S({
+  id: 'divisoes', kind: 'diagrama', kicker: 'O mecanismo', title: 'Como a divisão muda a pergunta', sources: ['barkov', 'tcc'],
+  caps: ['Dobras sorteadas misturam os três locais no treino e no teste. O modelo é testado em solos parecidos com os que já viu.',
+    'Deixar um local inteiro de fora pergunta outra coisa: o modelo funciona onde nunca esteve?',
+    'No seu TCC, o local vira a base: cada base de grão é deixada de fora por vez. É a avaliação que Barkov aponta como a extensão mais imediata.'],
+  dur: [1.4, 1.4, 1.6],
+  render({ state, time }) {
+    const names = ['local A', 'local B', 'local C'], tcc = ['Cevada Grainit', 'Trigo Perten', 'Trigo DON'];
+    let s = '';
+    names.forEach((n, r) => {
+      s += T(170, 70 + r * 100, state.step === 2 ? tcc[r] : n, state.step === 2 ? 'nm ac' : 'nm', { a: 'end', qa: 'l' + r });
+      for (let c = 0; c < 10; c++) {
+        const test = state.step === 0 ? M.seeded(91 + r, c) < .25 : r === 1, p = state.step === 0 ? 1 : pK(state, time, state.step, .2 + c * .04, .6 + c * .04);
+        s += R(190 + c * 48, 44 + r * 100, 40, 40, test ? 'var(--warm)' : 'var(--accent)', { rx: 6, op: test ? .9 * (state.step === 0 ? 1 : p) + .1 : .35 });
+      }
+    });
+    const msg = ['teste espalhado pelos locais', 'teste = um local inteiro', 'teste = uma base inteira'][state.step];
+    s += G(inK(state, time, state.step, .3), T(430, 360, msg, 'nm wm', { qa: 'msg' })) + (state.step === 2 ? seal(676, 410, 'mostrando 3 das 6 bases') : '');
+    return K.diagram(s, { w: 690, h: 420 });
+  }
+});
+
+// ---------- 28 · Prática: perfis ----------
+const t28 = quiz({
+  id: 'pratica-perfil', title: 'Diagnostique o risco', sources: SRC,
+  question: 'Numa biblioteca, amostras de três profundidades do mesmo perfil de solo caíram umas no treino e outras no teste. O que isso faz com o erro medido?',
+  hint: 'Horizontes do mesmo perfil se parecem muito entre si.',
+  correct: 'otimista', options: [{ value: 'otimista', label: 'Tende a sair otimista' }, { value: 'neutro', label: 'Não muda nada' }, { value: 'pessimista', label: 'Tende a sair pessimista' }],
+  feedback: {
+    otimista: 'Isso. O teste fica com quase-cópias do treino, e o erro parece menor do que seria num perfil novo. O artigo cita esse cuidado, junto com a autocorrelação espacial, ao pedir avaliação fora da distribuição.',
+    neutro: 'Muda, sim: perfis vizinhos ou o mesmo perfil em profundidades diferentes deixam treino e teste parecidos demais. O erro medido tende a sair otimista.',
+    pessimista: 'É o contrário: amostras parecidas dos dois lados facilitam o teste. O erro tende a sair menor do que num perfil realmente novo.'
+  }
+});
+
+// ---------- 29 · Próximos passos ----------
+const t29 = S({
+  id: 'proximos', kind: 'explicar', kicker: 'Fronteira', title: 'O que os autores deixam para depois', sources: SRC,
+  caps: ['O passo mais imediato, dizem os autores, é avaliar o TabPFN fora da distribuição: locais, instrumentos e laboratórios novos.',
+    'Outros caminhos: usar a incerteza que o modelo já devolve, fazer ajuste fino com espectros reais de solo e testar versões novas, como o TabPFN-3.5.'],
+  dur: [1.2, 1.6],
+  render({ state, time }) {
+    const items = [['avaliação fora da distribuição', 0, true], ['incerteza da previsão', 1], ['ajuste fino com espectros reais', 1, true], ['TabPFN-3.5 e outros modelos', 1]];
+    let s = items.map(([t, k, tcc], i) => { const e = inK(state, time, k, .1 + i * .15), on = state.step === k && tcc; return G(e, R(0, 10 + i * 82, 540, 66, on ? 'var(--warm-soft)' : 'var(--bg)', { rx: 14 }) + T(24, 52 + i * 82, t, on ? 'nm wm' : 'nm', { a: 'start', qa: 'i' + i }) + (tcc ? T(520, 52 + i * 82, 'TCC', 'lb', { a: 'end' }) : '')); }).join('');
+    return K.split({ say: 'Os autores recomendam o TabPFN como padrão, mas deixam duas perguntas abertas.', read: 'O texto é claro: todas as divisões foram aleatórias, e uma avaliação sistemática fora da distribuição é a extensão mais imediata. O ajuste fino com dados reais aparece como outra oportunidade. As duas estão marcadas com TCC no quadro.', visual: svg(s, 550, 345) });
+  }
+});
+
+// ---------- 30 · Ligações com o TCC ----------
+const t30 = S({
+  id: 'tcc', kind: 'explicar', kicker: 'No seu TCC', title: 'Três ligações com o seu trabalho', sources: ['barkov', 'tcc'],
+  caps: ['Primeira: o artigo justifica o TabPFN como ponto de partida forte em espectros, inclusive em vis-NIR, parente do NIR de grãos.',
+    'Segunda: os dois próximos passos dos autores, ajuste fino com espectros reais e avaliação fora da distribuição, são a sua pergunta.',
+    'Terceira, como ideia para conversar com o orientador: o PLS antes do TabPFN poderia entrar na análise de pré-processamento.'],
+  dur: [1.2, 1.2, 1.2],
+  render({ state, time }) {
+    const items = [['ponto de partida', 'TFM como padrão em espectros'], ['pergunta', 'ajuste fino + fora da distribuição'], ['ideia', 'PLS TabPFN no objetivo 3?']];
+    let s = R(150, 10, 280, 90, 'var(--warm-soft)', { rx: 18 }) + T(290, 50, 'seu TCC', 'nm wm', { qa: 'tcc' }) + T(290, 82, 'ajuste fino em NIR', 'lb');
+    items.forEach(([a, b], i) => { const e = inK(state, time, i, .1), y = 140 + i * 105, on = state.step === i; s += G(e, L(290, 100, 290, y, 'var(--line)', 3) + R(20, y, 540, 86, on ? 'var(--accent-soft)' : 'var(--bg)', { rx: 16 }) + T(44, y + 38, a, on ? 'nm ac' : 'nm', { a: 'start', qa: 'l' + i }) + T(44, y + 72, b, 'lb', { a: 'start' })); });
+    return K.split({ say: 'Barkov fecha o raciocínio: o TabPFN é o padrão, e o que falta medir é o que o seu TCC mede.', read: 'O leave-one-base-out do TCC é uma avaliação fora da distribuição: cada base, com seu grão, instrumento e safra, fica de fora do ajuste. Uma diferença a lembrar: aqui o TabPFN é o 3, com até cerca de 2 mil variáveis; no TCC, o 3.5, com até 6 mil.', visual: svg(s, 580, 460) });
+  }
+});
+
+// ---------- 31 · No texto ----------
+const t31 = S({
+  id: 'texto', kind: 'mock', kicker: 'No seu TCC', title: 'Onde o artigo aparece no seu texto', sources: ['tcc'],
+  caps: ['Este trecho resume a recomendação do artigo: o TabPFN como estratégia padrão em solos.',
+    'Este traz o próximo passo dos autores para a sua pergunta: ajuste fino com dados espectrais reais.',
+    'E este liga a avaliação em bases de fora à extensão mais imediata apontada por Barkov.'],
+  dur: [.8, .8, .8],
+  render({ state }) {
+    return doc(state, 'contextualizacao-v2.pdf · Tema escolhido', 'trecho do seu texto', [
+      [{ t: 'Na espectroscopia de solos, <span class="cite">Barkov et al. (2026)</span> recomendam os modelos fundacionais tabulares como estratégia padrão, pois superaram os demais métodos avaliados apenas por aprendizado em contexto.', k: 0 }],
+      ['Como próximo passo, <span class="cite">Reiter et al. (2026)</span> apontam distribuições a priori ou estratégias de pré-treino específicas para espectros, ', { t: 'e <span class="cite">Barkov et al. (2026)</span>, o ajuste fino em dados espectrais reais.', k: 1 }],
+      ['<span class="dim">[…]</span> avaliar os modelos em amostras atípicas, <span class="dim">[…]</span> ', { t: 'e em bases de instrumentos ou safras ausentes do ajuste, avaliação apontada por <span class="cite">Barkov et al. (2026)</span> como a extensão mais imediata do uso desses modelos em espectroscopia de solos;', k: 2 }]
+    ]);
+  }
+});
+
+// ---------- 32 · Banca ----------
+const t32 = quiz({
+  id: 'banca', kicker: 'Treino para a banca', title: 'Responda à banca', sources: ['barkov', 'tcc'],
+  question: 'A banca pergunta: “Barkov já recomenda o TabPFN como padrão em espectros. O seu trabalho não é repetição?”',
+  hint: 'Como Barkov dividiu os dados, e o que ele fez com os pesos?',
+  correct: 'ood', options: [{ value: 'ood', label: 'Não: ajuste fino e teste fora da distribuição' }, { value: 'alimento', label: 'Não: só troca solo por alimento' }, { value: 'sim', label: 'Sim, mas com bases novas' }],
+  feedback: {
+    ood: 'Boa resposta. Barkov usou o TabPFN só em contexto e com dobras sorteadas, avaliação IID. O TCC ajusta os pesos com bases NIR e testa em bases inteiras de fora, OOD, que são exatamente os dois próximos passos que ele aponta.',
+    alimento: 'Mudar o domínio ajuda, mas a banca diria que é aplicação. A contribuição está em duas coisas que Barkov não fez: ajustar os pesos e avaliar fora da distribuição.',
+    sim: 'Não precisa conceder. Barkov não ajusta pesos nem testa fora da distribuição; ele próprio aponta esses dois passos como futuros. É isso que o TCC faz.'
+  }
+});
+
+// ---------- 33 · Resumo ----------
+const t33 = S({
+  id: 'resumo', kind: 'resumo', kicker: 'Para levar', title: 'Da argila do talhão à biblioteca do mundo', sources: SRC,
+  caps: ['Do talhão à biblioteca, a argila foi melhor prevista pelo TabPFN. O que falta saber é o que acontece fora da distribuição e com ajuste fino.'],
+  dur: [1.4],
+  render({ time }) {
+    return K.cards([
+      { icon: '①', text: 'TabPFN venceu nas duas escalas.', sub: 'Até com 80 mil amostras.' },
+      { icon: '②', text: 'PLS + TabPFN foi a melhor dupla.', sub: '44 de 46 tarefas contra o PLS Cubist.' },
+      { icon: '③', text: 'Sem treino, mas a predição custa.', sub: 'Cresce perto do quadrado do tamanho.' },
+      { icon: '④', text: 'Faltou: fora da distribuição e ajuste fino.', sub: 'É o que o seu TCC testa.' }
+    ], time);
+  }
+});
+
+window.lesson = LessonPlayer.create({
+  root: '#lesson', title: 'Aula 3 · TFM em solos (Barkov et al., 2026)', lang: 'pt-BR',
+  sources: [
+    { id: 'barkov', title: 'Barkov, Schmidinger, Gebbers e Atzmueller (2026). From field-scale to large-scale spectral libraries: tabular foundation models in soil spectroscopy. Geoderma; arXiv:2608.00608.', url: 'https://doi.org/10.1016/j.geoderma.2026.118138', note: 'Dados, protocolo, 14 configurações, resultados por escala e grupo, exemplos, tempos, limites e próximos passos.' },
+    { id: 'limesoda', title: 'LimeSoDa — Precision Liming Soil Datasets (Schmidinger et al., 2025)', url: 'https://doi.org/10.5281/zenodo.14932572', note: '13 bases de campo usadas no artigo.' },
+    { id: 'ossl', title: 'Open Soil Spectral Library (Safanelli et al., 2025)', url: 'https://doi.org/10.5281/zenodo.5759693', note: 'Biblioteca global usada no artigo.' },
+    { id: 'tcc', title: 'Contextualização v2 do TCC (texto da autora)', url: 'file:///C:/pesquisa-nirs4food/tcc/entregas/contextualizacao/contextualizacao-v2.pdf', note: 'Trechos citados nas telas de ligação; bases do leave-one-base-out na metodologia.' }
+  ],
+  slides: [t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24, t25, t26, t27, t28, t29, t30, t31, t32, t33]
+});
+})();
+
+</script>
+</body></html>

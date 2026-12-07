@@ -24,3 +24,6 @@ torch==2.14.1     # instalado como 2.14.1+cu130 (CUDA 13.0)
 tabpfn==10.3.0
 catboost==1.2.10
 optuna==5.1.0
+
+# analise_estatistica.py (diagramas de distância crítica)
+matplotlib==3.11.2

@@ -1,3 +1,8 @@
 .venv/
 .env
 src/fine-tuning/data/
+
+# Tokens do pacote do baseline (preenchidos à mão antes de gerar o zip)
+src/fine-tuning/pacote/*_token.txt
+
+papers/
